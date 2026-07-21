@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#4aa3ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>No Pen – Punktezähler App für Outdoor- & Gesellschaftsspiele</title>
 <meta name="description" content="No Pen zählt deine Punkte bei Outdoor- und Gesellschaftsspielen wie Mölkky, Kubb oder Kartenspielen automatisch zusammen – kostenlos, ohne Anmeldung, direkt im Browser.">
 <meta name="keywords" content="Punktezähler App, Punkte zählen App, Scorekeeper, digitaler Punktezettel, Mölkky Punkte zählen, Outdoor Spiele, Rasenspiele, Biergarten Spiele, Kartenspiele Punkte, Spielstand App, Punkte App kostenlos">
@@ -40,6 +42,9 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
+  html{
+    background:#4aa3ff;
+  }
   body{
     background:
       radial-gradient(ellipse 200px 70px at 18% 10%, rgba(255,255,255,.5), rgba(255,255,255,0) 70%),
@@ -55,7 +60,7 @@
   }
   .wrap{max-width:560px;margin:0 auto;padding:18px 16px 130px;}
 
-  header.mast{text-align:center;padding:26px 0 24px;margin-bottom:18px;}
+  header.mast{text-align:center;padding:calc(26px + env(safe-area-inset-top)) 0 24px;margin-bottom:18px;}
   .mast .logo-row{display:flex;align-items:flex-end;justify-content:center;gap:14px;}
   .mast .logo{width:72px;height:auto;display:block;flex:none;}
   .mast h1{margin:0;font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-size:64px;font-weight:400;letter-spacing:.5px;line-height:.95;color:#F2FB6E;text-shadow:0 3px 14px rgba(20,50,120,.28);}
