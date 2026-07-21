@@ -117,12 +117,21 @@
 
   .rank{display:flex;align-items:center;gap:14px;padding:15px 14px;border-radius:20px;margin-bottom:11px;background:#fff;border:2px solid var(--card-line);position:relative;transition:transform .25s, box-shadow .25s, border-color .25s;}
   .rank.leader{border-color:var(--pink);background:linear-gradient(100deg,#fff8dc,#fff 70%);box-shadow:0 8px 22px rgba(242,194,0,.26);}
+  .rank.phase10{display:block;}
+  .rank-top{display:flex;align-items:center;gap:14px;}
   .rank .medal{width:46px;height:46px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-weight:400;font-size:21px;color:#fff;background:var(--ink);}
   .rank .who{flex:1;min-width:0;}
   .rank .who .nm{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .rank .who .sub{font-size:12px;color:var(--ink-soft);font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
   .rank .pts{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.02em;}
   .rank.leader .pts{color:var(--pink-deep);}
+
+  .phase-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+  .phase-chip{width:28px;height:28px;flex:none;border-radius:9px;border:none;background:#eef0f3;color:var(--ink-soft);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s,transform .08s;}
+  .phase-chip:active{transform:scale(.88);}
+  .phase-chip.done{background:var(--lime);color:#fff;}
+
+  .card.disabled{opacity:.45;pointer-events:none;}
 
   .entry-row{display:flex;align-items:center;gap:13px;margin-bottom:12px;}
   .entry-row .nm{flex:1;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -242,16 +251,23 @@
       <div class="sub-c" id="game-hint" style="margin-top:10px;text-align:left;"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="winmode-card">
       <div class="eyebrow">Who wins?</div>
       <div class="toggle" id="winmode-setup">
         <button data-mode="high" class="on">Most points</button>
         <button data-mode="low">Fewest points</button>
       </div>
+      <div class="sub-c" id="winmode-note" style="margin-top:10px;"></div>
     </div>
 
     <button class="btn btn-start" id="start">Start scoring →</button>
     <div class="footer-note">Your game saves itself — close and come back anytime.</div>
+
+    <div class="card seo-block">
+      <h2>Der digitale Punktezettel für draußen</h2>
+      <p>No Pen ist deine kostenlose Punktezähler-App für Spielerunden drinnen und draußen. Ob beim Mölkky im Garten, Kubb am Strand, Kartenspielen im Biergarten oder Brettspielabend mit Freunden – No Pen zählt jede Runde automatisch zusammen und zeigt sofort, wer vorne liegt.</p>
+      <p>Kein Stift, kein Zettel, kein Verrechnen mehr: Spieler eintragen, Punkte pro Runde erfassen, fertig. No Pen läuft direkt im Browser ohne Anmeldung und speichert deinen Spielstand lokal auf deinem Gerät – ideal für Camping, Grillabende, Vereinsausflüge oder den nächsten Spieleabend.</p>
+    </div>
   </section>
 
   <section id="view-game" class="hidden">
@@ -279,12 +295,6 @@
     </div>
     <div class="footer-note" id="game-foot"></div>
   </section>
-
-  <div class="card seo-block">
-    <h2>Der digitale Punktezettel für draußen</h2>
-    <p>No Pen ist deine kostenlose Punktezähler-App für Spielerunden drinnen und draußen. Ob beim Mölkky im Garten, Kubb am Strand, Kartenspielen im Biergarten oder Brettspielabend mit Freunden – No Pen zählt jede Runde automatisch zusammen und zeigt sofort, wer vorne liegt.</p>
-    <p>Kein Stift, kein Zettel, kein Verrechnen mehr: Spieler eintragen, Punkte pro Runde erfassen, fertig. No Pen läuft direkt im Browser ohne Anmeldung und speichert deinen Spielstand lokal auf deinem Gerät – ideal für Camping, Grillabende, Vereinsausflüge oder den nächsten Spieleabend.</p>
-  </div>
 
   <div class="footer-note" style="margin-top:22px;"><a href="impressum.html" style="color:var(--ink-soft);">Impressum</a> · <a href="datenschutz.html" style="color:var(--ink-soft);">Datenschutz</a></div>
 </div>
@@ -363,11 +373,27 @@ const GAMES = {
       "The player who goes above 100 total points loses the game.",
       "Hit exactly 100 and you are rescued — your total is reduced back to 50."
     ]
+  },
+  phase10: {
+    name:"Phase 10",
+    hint:"Wer zuerst alle 10 Phasen schafft, gewinnt.",
+    defaultWin:"phases",
+    rules:[
+      "Jede Runde versucht jeder Spieler seine aktuelle Phase auszulegen.",
+      "Tippt bei jedem Spieler die Phasen an, die er geschafft hat — sie färben sich dann ein.",
+      "Punkte kommen von den Karten, die am Rundenende noch auf der Hand liegen; eine geschaffte Phase bringt meist 0 Punkte.",
+      "Wer zuerst alle 10 Phasen geschafft hat, gewinnt die Partie.",
+      "Schaffen mehrere Spieler alle 10 Phasen in derselben Runde, gewinnt wer die wenigsten Punkte hat."
+    ]
   }
 };
 
-let state = load() || {screen:"setup", playerCount:3, names:["","",""], winMode:"high", game:"standard", players:[], rounds:[], openRounds:{}};
+let state = load() || {screen:"setup", playerCount:3, names:["","",""], winMode:"high", game:"standard", players:[], rounds:[], openRounds:{}, phases:{}};
 if(!state.game) state.game = "standard";
+if(!state.phases) state.phases = {};
+
+function ensurePhases(idx){ if(!Array.isArray(state.phases[idx])) state.phases[idx] = Array(10).fill(false); return state.phases[idx]; }
+function phasesCompleted(idx){ return ensurePhases(idx).filter(Boolean).length; }
 
 function load(){ try{ return JSON.parse(localStorage.getItem(STORE)); }catch(e){ return null; } }
 function save(){ localStorage.setItem(STORE, JSON.stringify(state)); }
@@ -400,6 +426,9 @@ function renderSetup(){
   if(sel) sel.value = state.game;
   const hint = document.getElementById("game-hint");
   if(hint) hint.textContent = GAMES[state.game].hint;
+  const isPhases = state.game === "phase10";
+  document.getElementById("winmode-card").classList.toggle("disabled", isPhases);
+  document.getElementById("winmode-note").textContent = isPhases ? "Bei Phase 10 automatisch: wer zuerst alle 10 Phasen hat, gewinnt." : "";
 }
 
 document.getElementById("inc").onclick = ()=>{ if(state.playerCount<10){state.playerCount++; save(); renderSetup();} };
@@ -414,26 +443,42 @@ document.getElementById("game-info").onclick = ()=> showRules(state.game);
 
 document.getElementById("start").onclick = ()=>{
   state.players = state.names.map((n,i)=>({name:(n && n.trim()) ? n.trim() : "Player "+(i+1), color:PALETTE[i%PALETTE.length]}));
-  state.rounds = []; state.openRounds = {}; state.screen = "game"; save(); renderAll();
+  state.rounds = []; state.openRounds = {}; state.phases = {}; state.screen = "game"; save(); renderAll();
 };
 
 function totals(){ return state.players.map((_,pi)=> state.rounds.reduce((sum,r)=> sum + (Number(r[pi])||0), 0)); }
 
 function renderStandings(){
   const tot = totals();
-  const order = state.players.map((p,i)=>({...p, idx:i, total:tot[i]}));
-  order.sort((a,b)=> state.winMode==="high" ? b.total-a.total : a.total-b.total);
+  const isPhases = state.game === "phase10";
+  const order = state.players.map((p,i)=>({...p, idx:i, total:tot[i], done: isPhases ? phasesCompleted(i) : 0}));
+  const key = p => isPhases ? (p.done*1000000 - p.total) : (state.winMode==="high" ? p.total : -p.total);
+  order.sort((a,b)=> key(b)-key(a));
   document.getElementById("standings-eyebrow").innerHTML = 'Standings · Round '+state.rounds.length;
-  document.getElementById("winmode-label").textContent = state.winMode==="high" ? "Most points" : "Fewest points";
+  document.getElementById("winmode-label").textContent = isPhases ? "Alle 10 Phasen, dann wenigste Punkte" : (state.winMode==="high" ? "Most points" : "Fewest points");
+  document.getElementById("toggle-win").classList.toggle("hidden", isPhases);
   const gl = document.getElementById("game-label"); if(gl) gl.innerHTML = GAMES[state.game].name+" ⓘ";
   const box = document.getElementById("standings"); box.innerHTML = "";
   let place=0,last=null;
-  order.forEach((p,i)=>{ if(p.total!==last){place=i+1;last=p.total;} p.place=place; });
+  order.forEach((p,i)=>{ const k=key(p); if(k!==last){place=i+1;last=k;} p.place=place; });
   order.forEach((p,i)=>{
     const row = document.createElement("div");
-    row.className = "rank" + (i===0 && state.rounds.length>0 ? " leader":"");
-    const sub = state.rounds.length===0 ? "Ready" : (p.place===1?"Leading":ordinal(p.place)+" place");
-    row.innerHTML = '<div class="medal">'+(p.idx+1)+'</div><div class="who"><div class="nm">'+esc(p.name)+'</div><div class="sub">'+sub+'</div></div><div class="pts">'+p.total+'</div>';
+    row.className = "rank" + (i===0 && state.rounds.length>0 ? " leader":"") + (isPhases ? " phase10":"");
+    const sub = isPhases ? (p.done+"/10 Phasen") : (state.rounds.length===0 ? "Ready" : (p.place===1?"Leading":ordinal(p.place)+" place"));
+    row.innerHTML = '<div class="rank-top"><div class="medal">'+(p.idx+1)+'</div><div class="who"><div class="nm">'+esc(p.name)+'</div><div class="sub">'+sub+'</div></div><div class="pts">'+p.total+'</div></div>';
+    if(isPhases){
+      const chips = document.createElement("div"); chips.className = "phase-chips";
+      ensurePhases(p.idx).forEach((doneFlag, pi)=>{
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "phase-chip" + (doneFlag ? " done":"");
+        chip.textContent = pi+1;
+        chip.setAttribute("aria-label","Phase "+(pi+1)+(doneFlag?" abgeschlossen":" offen"));
+        chip.onclick = ()=>{ state.phases[p.idx][pi] = !state.phases[p.idx][pi]; save(); renderStandings(); };
+        chips.appendChild(chip);
+      });
+      row.appendChild(chips);
+    }
     box.appendChild(row);
   });
 }
@@ -539,7 +584,7 @@ function confirmDelete(ri){
 document.getElementById("toggle-win").onclick = ()=>{ state.winMode = state.winMode==="high" ? "low":"high"; save(); renderStandings(); };
 document.getElementById("new-game").onclick = ()=>{
   askConfirm("Start a new game?","This clears all players and rounds. Can't be undone.",()=>{
-    state.screen="setup"; state.rounds=[]; state.players=[]; state.openRounds={}; save(); renderAll();
+    state.screen="setup"; state.rounds=[]; state.players=[]; state.openRounds={}; state.phases={}; save(); renderAll();
   });
 };
 
@@ -550,7 +595,8 @@ function shortName(n){return n.length>8?n.slice(0,7)+"…":n;}
 const rulesScrim = document.getElementById("rules-scrim");
 function showRules(key){
   const g = GAMES[key];
-  const html = '<h4>'+g.name+'<span class="game-tag">'+(g.defaultWin==="high"?"most wins":"fewest wins")+'</span></h4>'
+  const winTag = g.defaultWin==="high" ? "most wins" : g.defaultWin==="low" ? "fewest wins" : "10 phases first";
+  const html = '<h4>'+g.name+'<span class="game-tag">'+winTag+'</span></h4>'
     + '<p class="lead">'+g.hint+'</p><ul>'
     + g.rules.map(r=>'<li>'+r+'</li>').join('') + '</ul>';
   document.getElementById("rules-content").innerHTML = html;
