@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#4aa3ff">
+<title>Impressum · No Pen</title>
+<style>
+  :root{
+    --bg:#f4f5f7;
+    --cream:#ffffff;
+    --ink:#20232a;
+    --ink-soft:#8a8d98;
+    --pink:#f2c200;
+    --card-line:#e7e8ec;
+    --shadow:rgba(20,20,30,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse 200px 70px at 18% 10%, rgba(255,255,255,.5), rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 240px 85px at 78% 6%, rgba(255,255,255,.4), rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 160px 60px at 52% 18%, rgba(255,255,255,.35), rgba(255,255,255,0) 70%),
+      linear-gradient(180deg, #4aa3ff 0%, #7dc0ff 26%, #a9d7ff 48%, #d6ecff 70%, var(--bg) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px;}
+
+  header.mast{text-align:center;padding:26px 0 24px;margin-bottom:18px;}
+  .mast h1{margin:0;font-size:32px;font-weight:800;letter-spacing:.5px;line-height:.95;color:#F2FB6E;text-shadow:0 3px 14px rgba(20,50,120,.28);}
+  .mast .tag{margin-top:10px;font-size:15px;color:#F2FB6E;font-weight:700;text-shadow:0 1px 6px rgba(20,50,120,.25);}
+
+  .card{
+    background:rgba(255,255,255,.96);border:1.5px solid var(--card-line);border-radius:26px;
+    padding:22px 20px;margin-bottom:16px;box-shadow:0 10px 26px var(--shadow);backdrop-filter:blur(6px);
+  }
+  .card h2{margin:0 0 12px;font-size:20px;font-weight:800;color:var(--ink);}
+  .card h3{margin:20px 0 6px;font-size:15px;font-weight:800;color:var(--ink);}
+  .card h3:first-of-type{margin-top:0;}
+  .card p{margin:0 0 4px;font-size:15px;color:var(--ink);font-weight:500;}
+  .card p.soft{color:var(--ink-soft);font-size:14px;}
+  .card a{color:#2f6bd6;font-weight:700;text-decoration:none;}
+  .card a:hover{text-decoration:underline;}
+
+  .back{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700;font-size:14px;text-decoration:none;background:rgba(255,255,255,.18);padding:9px 16px;border-radius:999px;margin-bottom:18px;}
+  .back:active{transform:scale(.97);}
+
+  .footer-note{text-align:center;font-size:12px;color:#a3a7b0;margin-top:10px;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <a class="back" href="index.html">← Zurück zu No Pen</a>
+    <h1>Impressum</h1>
+    <div class="tag">Angaben gemäß § 5 TMG</div>
+  </header>
+
+  <div class="card">
+    <p><strong>Hannah Riese</strong></p>
+    <p>Wupperstraße 27</p>
+    <p>40219 Düsseldorf</p>
+    <p>Deutschland</p>
+
+    <h3>Kontakt</h3>
+    <p>E-Mail: <a href="mailto:riesehannah@gmail.com">riesehannah@gmail.com</a></p>
+
+    <h3>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h3>
+    <p>Hannah Riese</p>
+    <p>Wupperstraße 27</p>
+    <p>40219 Düsseldorf</p>
+  </div>
+
+  <div class="card">
+    <h2>Haftungsausschluss</h2>
+
+    <h3>Haftung für Inhalte</h3>
+    <p class="soft">Die Inhalte dieser App wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.</p>
+
+    <h3>Haftung für Links</h3>
+    <p class="soft">Diese App enthält gegebenenfalls Links zu externen Websites Dritter, auf deren Inhalte kein Einfluss besteht. Für diese fremden Inhalte kann daher keine Gewähr übernommen werden.</p>
+
+    <h3>Nutzung und Datenspeicherung</h3>
+    <p class="soft">„No Pen" speichert eingegebene Spielstände ausschließlich lokal im Browser des jeweiligen Geräts (localStorage). Es findet keine Übertragung dieser Daten an einen Server statt, keine Weitergabe an Dritte und keine Auswertung durch den Betreiber.</p>
+  </div>
+
+  <div class="footer-note">No Pen · Your scorekeeper</div>
+</div>
+</body>
+</html>
