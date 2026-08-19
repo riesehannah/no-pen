@@ -697,6 +697,7 @@ document.getElementById("game-info").onclick = ()=> showRules(state.game);
 document.getElementById("start").onclick = ()=>{
   state.players = state.names.map((n,i)=>({name:(n && n.trim()) ? n.trim() : t("player_placeholder",i+1), color:PALETTE[i%PALETTE.length], animal: state.animals[i] || animalFor(i)}));
   state.rounds = []; state.openRounds = {}; state.phases = {}; state.screen = "game"; save(); renderAll();
+  fetch("/track-game", { method: "POST" }).catch(()=>{});
 };
 
 function totals(){ return state.players.map((_,pi)=> state.rounds.reduce((sum,r)=> sum + (Number(r[pi])||0), 0)); }
