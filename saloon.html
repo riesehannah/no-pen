@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1b2445">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -25,16 +24,16 @@
   --display:'Tanker','Avenir Next',system-ui,sans-serif;
   --serif-italic:'Erode','Iowan Old Style','Georgia',serif;
   --sans:'Satoshi',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --cw:min(84vw, 340px, calc((100vh - 316px) * .714));
+  --cw:min(90vw, 400px, calc((100vh - 290px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .714));
 }
 @supports (height:100svh){
-  :root{--cw:min(84vw, 340px, calc((100svh - 316px) * .714));}
+  :root{--cw:min(90vw, 400px, calc((100svh - 290px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .714));}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
-/* Oben Nachtblau (Statusleiste / Überscrollen), unten Sand – kein dunkler Rand unten */
-html{background-color:#1b2445;}
-body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:50vh;background:#e9a663;z-index:-2;pointer-events:none;}
+/* Safari färbt seine Leisten mit der Seiten-Hintergrundfarbe: Grundfarbe Sand (unten), oben fester Nachtblau-Streifen */
+html{background-color:#e9a663;overscroll-behavior:none;}
+.tint-top{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 24px);background-color:#1b2445;z-index:0;pointer-events:none;}
 body{
   min-height:100vh;min-height:100svh;
   color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased;
@@ -45,8 +44,9 @@ body{
     radial-gradient(1px 1px at 88% 18%,rgba(255,255,255,.6),transparent),
     radial-gradient(1px 1px at 55% 11%,rgba(255,255,255,.6),transparent),
     linear-gradient(180deg,#1b2445 0%,#2c2c55 28%,#713a4a 58%,#c4613a 80%,#e9a663 100%);
-  background-color:#1b2445;
+  background-color:#e9a663;
   background-repeat:no-repeat;
+  overscroll-behavior:none;
   overflow-x:hidden;
   user-select:none;-webkit-user-select:none;
 }
@@ -62,11 +62,10 @@ body::after{ /* Mesa-Silhouette unten */
 }
 
 /* ---------- Kopf ---------- */
-header{position:relative;width:100%;text-align:center;padding:6px 0 14px;}
+header{position:relative;z-index:1;width:100%;text-align:center;padding:30px 0 26px;}
 h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-weight:400;font-size:42px;font-size:clamp(32px,10vw,44px);line-height:.95;text-wrap:balance;letter-spacing:.5px;color:var(--lemon);text-shadow:0 3px 14px rgba(0,0,0,.35);}
-.sub{margin-top:6px;font-family:var(--sans);font-weight:600;font-size:15px;color:#ffe9c9;opacity:.92;}
 .pill{
-  position:absolute;top:8px;display:flex;align-items:center;gap:6px;
+  position:absolute;top:28px;display:flex;align-items:center;gap:6px;
   height:34px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);
   background:rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   color:#fff;font:700 14px/1 var(--sans);cursor:pointer;
@@ -74,7 +73,8 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
 .pill.sound{right:0;width:34px;padding:0;justify-content:center;font-size:16px;}
 
 /* ---------- Stapel ---------- */
-.stage{position:relative;width:var(--cw);height:calc(var(--cw) * 1.4);flex:none;}
+.stage{position:relative;width:var(--cw);height:calc(var(--cw) * 1.4);flex:none;margin-top:auto;}
+.foot{margin-bottom:auto !important;}
 .under{
   position:absolute;inset:0;border-radius:16px;
   background:
@@ -105,7 +105,7 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
 .front{transform:rotateY(180deg);color:var(--brown-ink);}
 
 .fbody{
-  position:absolute;z-index:2;inset:15% 11% 12% 11%;
+  position:absolute;z-index:2;inset:14% 9.5% 11% 9.5%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
 }
 .cat-name{font-family:var(--display);font-size:36px;font-size:11cqw;line-height:1;letter-spacing:.04em;text-transform:uppercase;}
@@ -116,11 +116,11 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
     radial-gradient(circle at 50% 50%,#7a4a2a 3px,transparent 3.5px),
     linear-gradient(#7a4a2a,#7a4a2a) left 50%/42% 1.4px no-repeat,
     linear-gradient(#7a4a2a,#7a4a2a) right 50%/42% 1.4px no-repeat;}
-.action{margin:0;font-family:var(--sans);font-weight:700;line-height:1.22;color:#24160d;letter-spacing:-.005em;text-wrap:balance;}
-.action.len-s{font-size:30px;font-size:9.4cqw;}
-.action.len-m{font-size:27px;font-size:8.3cqw;}
-.action.len-l{font-size:24px;font-size:7.5cqw;}
-.action.len-xl{font-size:22px;font-size:6.9cqw;}
+.action{margin:0;font-family:var(--sans);font-weight:600;line-height:1.3;color:#24160d;letter-spacing:0;text-wrap:pretty;hyphens:manual;}
+.action.len-s{font-size:28px;font-size:8.6cqw;}
+.action.len-m{font-size:24px;font-size:7.2cqw;}
+.action.len-l{font-size:21px;font-size:6.3cqw;}
+.action.len-xl{font-size:20px;font-size:5.9cqw;}
 
 .stamp{
   position:absolute;z-index:3;top:16%;padding:4px 12px;border:4px solid;border-radius:8px;
@@ -130,7 +130,7 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
 .stamp.no{right:9%;color:#a33a24;transform:rotate(12deg);}
 
 /* ---------- Unter dem Stapel ---------- */
-.slot{width:var(--cw);min-height:58px;margin-top:22px;display:flex;align-items:center;justify-content:center;flex:none;}
+.slot{width:var(--cw);min-height:48px;margin-top:12px;display:flex;align-items:center;justify-content:center;flex:none;}
 .hint{margin:0;font-size:14px;font-weight:600;color:#fff;opacity:.9;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.35);}
 .juke{display:none;width:100%;gap:8px;}
 .juke.on{display:flex;}
@@ -142,7 +142,7 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
   flex:none;height:48px;padding:0 14px;border:0;border-radius:14px;cursor:pointer;
   background:var(--charcoal);color:#fff;font:700 14px var(--sans);display:flex;align-items:center;gap:6px;
 }
-.btns{width:var(--cw);display:flex;gap:10px;margin-top:12px;flex:none;}
+.btns{width:var(--cw);display:flex;gap:10px;margin-top:8px;flex:none;}
 .btn{
   flex:1;height:58px;border:0;border-radius:18px;cursor:pointer;
   font-family:var(--display);font-size:19px;letter-spacing:.3px;transition:transform .08s,opacity .2s;
@@ -154,7 +154,7 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
 
 .foot{
   white-space:nowrap;
-  width:var(--cw);margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex:none;
+  width:var(--cw);margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;flex:none;
   font-size:13px;font-weight:700;color:#fff;
 }
 .link{background:none;border:0;color:#fff;font:700 13px var(--sans);cursor:pointer;padding:6px 0;opacity:.92;}
@@ -177,7 +177,7 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
   .btn{font-size:16px;letter-spacing:0;} .btns{width:min(var(--cw) + 24px, 100%);} .foot{width:min(var(--cw) + 24px, 100%);font-size:12px;} .link{font-size:12px;}
 }
 @media (max-height:640px){
-  h1{font-size:38px;} .sub{font-size:14px;} .slot{margin-top:16px;min-height:52px;} .btn{height:52px;}
+  h1{font-size:38px;} .slot{margin-top:10px;} .btn{height:52px;}
 }
 </style>
 </head>
@@ -199,11 +199,11 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
   </defs>
 </svg>
 
+<div class="tint-top"></div>
 <div class="app">
   <header>
     <button class="pill sound" id="soundBtn" aria-label="Ton an/aus">🔊</button>
     <h1>Wild Card Saloon</h1>
-    <div class="sub">Zieh eine Karte, Partner.</div>
   </header>
 
   <main class="stage" id="stage">
@@ -279,7 +279,6 @@ const CARDS = [
 ];
 
 /* Kategorien: Emoji, Untertitel, Farbe auf der Karte, Gewichtung (kleiner = seltener) */
-const WER = {'Solo':'👤','Zu zweit':'🤝','Gruppe':'👥','Alle':'📣','Für andere':'👉'};
 const CATS = {
   'Saloon':        {emoji:'🥃', tag:'Prost, Partner',      color:'#8a3a1e', weight:1},
   'Lasso':         {emoji:'🪢', tag:'Fang dir jemanden',   color:'#6e4326', weight:1},
@@ -569,7 +568,7 @@ function buildCard(card){
         ${frameSVG()}
         <div class="fbody">
           <div class="cat-name" style="color:${cat.color}">${esc(card.kategorie)}</div>
-          ${card.wer ? `<div class="wer">${WER[card.wer]||'👤'} ${esc(card.wer)}</div>` : ''}
+          ${card.wer ? `<div class="wer">${esc(card.wer)}</div>` : ''}
           <div class="rule"></div>
           <p class="action ${lenClass(t, card.ohneAlkohol ? 30 : 0)}">${esc(t)}</p>
           ${card.ohneAlkohol ? `<p class="alc">🧃 Ohne Alkohol: ${esc(card.ohneAlkohol)}</p>` : ''}
