@@ -32,7 +32,9 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
-html{background:#1b2445;}
+/* Oben Nachtblau (Statusleiste / Überscrollen), unten Sand – kein dunkler Rand unten */
+html{background-color:#1b2445;}
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:50vh;background:#e9a663;z-index:-2;pointer-events:none;}
 body{
   min-height:100vh;min-height:100svh;
   color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased;
@@ -43,7 +45,8 @@ body{
     radial-gradient(1px 1px at 88% 18%,rgba(255,255,255,.6),transparent),
     radial-gradient(1px 1px at 55% 11%,rgba(255,255,255,.6),transparent),
     linear-gradient(180deg,#1b2445 0%,#2c2c55 28%,#713a4a 58%,#c4613a 80%,#e9a663 100%);
-  background-attachment:fixed;
+  background-color:#1b2445;
+  background-repeat:no-repeat;
   overflow-x:hidden;
   user-select:none;-webkit-user-select:none;
 }
@@ -101,9 +104,6 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
 .face svg.frame{position:absolute;inset:0;width:100%;height:100%;display:block;}
 .front{transform:rotateY(180deg);color:var(--brown-ink);}
 
-.idx{position:absolute;font-size:24px;font-size:7.4cqw;line-height:1;z-index:2;}
-.idx.tl{left:10.5%;top:8%;}
-.idx.br{right:10.5%;bottom:8%;transform:rotate(180deg);}
 .fbody{
   position:absolute;z-index:2;inset:15% 11% 12% 11%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
@@ -452,8 +452,7 @@ function rowel(x,y){
 function sheriffStar(x,y,r){
   let tips='';
   for(let i=0;i<6;i++){const a=(-90+i*60)*Math.PI/180;tips+=`<circle cx="${(x+r*Math.cos(a)).toFixed(2)}" cy="${(y+r*Math.sin(a)).toFixed(2)}" r="${(r*.2).toFixed(2)}"/>`;}
-  return `<circle cx="${x}" cy="${y}" r="${r+4}" fill="#f6ead2"/>
-    <g fill="#f2c200" stroke="#5a3520" stroke-width="1.3" stroke-linejoin="round"><polygon points="${starPts(x,y,6,r,r*.55)}"/>${tips}</g>
+  return `<g fill="#f2c200" stroke="#5a3520" stroke-width="1.3" stroke-linejoin="round"><polygon points="${starPts(x,y,6,r,r*.55)}"/>${tips}</g>
     <circle cx="${x}" cy="${y}" r="${(r*.26).toFixed(2)}" fill="#fff6c2" stroke="#5a3520" stroke-width="1"/>`;
 }
 function frameSVG(inner='', withRibbon=false){
@@ -464,7 +463,7 @@ function frameSVG(inner='', withRibbon=false){
     <rect x="19" y="19" width="212" height="312" rx="7" fill="none" stroke="#7a4a2a" stroke-width="1.4"/>
     <rect x="23" y="23" width="204" height="304" rx="5" fill="none" stroke="#7a4a2a" stroke-width=".7"/>
     ${rowel(19,19)}${rowel(231,19)}${rowel(19,331)}${rowel(231,331)}
-    ${sheriffStar(125,11,10)}
+    ${sheriffStar(125,18,13.5)}
     ${withRibbon ? `<path d="M64,300 H186 L178,311 L186,322 H64 L72,311Z" fill="#6e4326" stroke="#4a2a17" stroke-width="1"/>
       <text x="125" y="316" text-anchor="middle" font-family="Tanker,'Avenir Next',sans-serif" font-size="13" letter-spacing="3" fill="#f6ead2">SALOON</text>` : ''}
   </svg>`;
@@ -568,7 +567,6 @@ function buildCard(card){
       <div class="face back">${backFace(pickMotif())}</div>
       <div class="face front">
         ${frameSVG()}
-        <div class="idx tl">${cat.emoji}</div><div class="idx br">${cat.emoji}</div>
         <div class="fbody">
           <div class="cat-name" style="color:${cat.color}">${esc(card.kategorie)}</div>
           ${card.wer ? `<div class="wer">${WER[card.wer]||'👤'} ${esc(card.wer)}</div>` : ''}
