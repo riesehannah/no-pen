@@ -25,7 +25,8 @@ html,body{margin:0;padding:0;}
 html{background-color:#4aa3ff;}
 body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:50vh;background:var(--sand);z-index:-1;pointer-events:none;}
 body{
-  background-color:var(--sand);
+  /* Safari färbt die Statusleiste mit dieser Farbe; der Verlauf deckt sie sonst komplett ab */
+  background-color:#4aa3ff;
   background-image:
     radial-gradient(ellipse 200px 70px at 18% 60px, rgba(255,255,255,.45), rgba(255,255,255,0) 70%),
     radial-gradient(ellipse 240px 85px at 80% 40px, rgba(255,255,255,.35), rgba(255,255,255,0) 70%),
