@@ -21,16 +21,16 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
-html{
+/* Oben blau (Statusleiste / Überscrollen), unten Sand */
+html{background-color:#4aa3ff;}
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:50vh;background:var(--sand);z-index:-1;pointer-events:none;}
+body{
   background-color:var(--sand);
   background-image:
     radial-gradient(ellipse 200px 70px at 18% 60px, rgba(255,255,255,.45), rgba(255,255,255,0) 70%),
     radial-gradient(ellipse 240px 85px at 80% 40px, rgba(255,255,255,.35), rgba(255,255,255,0) 70%),
     linear-gradient(180deg,#4aa3ff 0px,#7dc0ff 220px,#a9d7ff 420px,#f4dfb8 820px,var(--sand) 1200px);
   background-repeat:no-repeat;
-  min-height:100%;
-}
-body{
   color:var(--ink);font-family:var(--body);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.4;
 }
 button{font-family:inherit;}
