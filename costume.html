@@ -39,6 +39,7 @@ header.mast{text-align:center;padding:calc(22px + env(safe-area-inset-top)) 0 18
 .mast .star{width:54px;height:54px;display:block;margin:0 auto 6px;filter:drop-shadow(0 3px 8px rgba(20,50,120,.3));}
 .mast h1 .t1{display:block;font-size:clamp(56px,17vw,92px);letter-spacing:2px;}
 .mast h1 .t2{display:block;white-space:nowrap;font-size:clamp(24px,7.4vw,40px);margin-top:4px;}
+.wrong{margin-top:14px;text-align:center;font-family:var(--head);font-size:22px;letter-spacing:.3px;color:var(--rust);}
 .intro{font-size:16px;font-weight:600;color:#5d4a35;margin:0 0 18px;line-height:1.35;}
 .mast h1{margin:0;font-family:var(--head);font-weight:400;line-height:.95;letter-spacing:.5px;color:#fff;text-shadow:0 3px 14px rgba(20,50,120,.3);}
 .mast .tag{margin-top:8px;font-family:var(--serif);font-style:italic;font-size:17px;color:#fff;text-shadow:0 1px 6px rgba(20,50,120,.3);}
@@ -242,10 +243,15 @@ input::placeholder{color:#aaa196;font-weight:600;}
 
   <!-- Falscher / fehlender Party-Code -->
   <section id="v-wrong" hidden>
-    <div class="card center">
-      <div style="font-size:54px">🌵</div>
-      <h2 class="eyebrow" style="justify-content:center;font-size:26px">Wrong ranch, partner.</h2>
-      <p class="muted">Scan the QR code on the wall to ride in.</p>
+    <div class="card">
+      <h2 class="eyebrow" style="margin-bottom:6px">Howdy, stranger.</h2>
+      <p class="intro">This saloon is invite only. Enter the ranch code or scan the QR code on the wall.</p>
+      <div class="field">
+        <label class="fl" for="ranchIn">Ranch code</label>
+        <input type="text" id="ranchIn" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      </div>
+      <button class="btn btn-ink" id="ranchGo">Ride in</button>
+      <div class="wrong" id="ranchWrong" hidden>🌵 Wrong ranch, partner.</div>
     </div>
   </section>
 
@@ -508,6 +514,26 @@ function show(id) {
   $("#v-showdown").hidden = true;
 }
 
+// ================= Party-Code-Eingabe =================
+function showGate(wrong) {
+  S = null;
+  show("v-wrong");
+  $("#ranchWrong").hidden = !wrong;
+  $("#ranchGo").disabled = false;
+}
+$("#ranchGo").onclick = () => {
+  const v = $("#ranchIn").value.trim();
+  if (!v) { $("#ranchIn").focus(); return; }
+  ranch = v;
+  store.set("cos_ranch", v);
+  $("#ranchGo").disabled = true;
+  // Code nicht in der Adresszeile stehen lassen
+  if (params.get("ranch")) history.replaceState(null, "", location.pathname + location.hash);
+  refresh();
+};
+$("#ranchIn").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#ranchGo").click(); });
+$("#ranchIn").addEventListener("input", () => ($("#ranchWrong").hidden = true));
+
 // ================= Phase & Zeit =================
 const serverNow = () => Date.now() + clockOffset;
 const canVote = () => S && (S.phase === "suggest" || S.phase === "lastcall");
@@ -527,7 +553,7 @@ setInterval(() => {
 
 // ================= Laden =================
 async function refresh() {
-  if (!ranch) { show("v-wrong"); return; }
+  if (!ranch) { showGate(false); return; }
   try {
     const st = await api("state");
     clockOffset = st.now - Date.now();
@@ -543,7 +569,7 @@ async function refresh() {
     S = st;
     render();
   } catch (e) {
-    if (e.status === 403 && e.error === "wrong_ranch") { store.del("cos_ranch"); show("v-wrong"); return; }
+    if (e.status === 403 && e.error === "wrong_ranch") { store.del("cos_ranch"); showGate(true); return; }
     if (!S) { show("v-loading"); $("#v-loading .card").textContent = e.message; }
     else toast(e.message);
   }
