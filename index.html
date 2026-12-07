@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#4aa3ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -28,7 +28,7 @@
     --bg:#f4f5f7;
     --cream:#ffffff;
     --ink:#20232a;
-    --ink-soft:#8a8d98;
+    --ink-soft:#6b6f7a;
     --pink:#f2c200;
     --pink-deep:#c99a00;
     --grape:#20232a;
@@ -67,23 +67,24 @@
   header.mast{position:relative;text-align:center;padding:calc(26px + env(safe-area-inset-top)) 0 24px;margin-bottom:18px;}
   .mast .logo-row{display:flex;align-items:flex-end;justify-content:center;gap:14px;}
   .mast .logo{width:72px;height:auto;display:block;flex:none;}
-  .mast h1{margin:0;font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-size:64px;font-weight:400;letter-spacing:.5px;line-height:.95;color:#F2FB6E;text-shadow:0 3px 14px rgba(20,50,120,.28);}
+  .mast h1{margin:0;font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-size:64px;font-weight:400;letter-spacing:-.01em;line-height:.95;color:#F2FB6E;text-shadow:0 3px 14px rgba(20,50,120,.28);}
   .mast h1 .pop{color:#F2FB6E;display:inline-block;}
   .mast .tag{margin-top:10px;font-size:15px;color:#F2FB6E;font-weight:700;text-shadow:0 1px 6px rgba(20,50,120,.25);}
 
-  .mast-icons{position:absolute;top:env(safe-area-inset-top);right:6px;display:flex;flex-direction:column;gap:5px;}
-  .mast-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(6px);transition:background .15s,transform .08s;cursor:pointer;text-decoration:none;flex:none;padding:0;}
-  .mast-icon svg{width:14px;height:14px;display:block;}
+  .mast-icons{position:absolute;top:env(safe-area-inset-top);right:6px;display:flex;flex-direction:column;gap:4px;}
+  .mast-icon{position:relative;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(6px);transition:background .15s,transform .08s;cursor:pointer;text-decoration:none;flex:none;padding:0;}
+  .mast-icon svg{width:15px;height:15px;display:block;}
+  .mast-icon::after{content:"";position:absolute;inset:-6px;border-radius:50%;} /* Trefferfläche 44 × 44 */
   .mast-icon:hover{background:rgba(255,255,255,.32);}
   .mast-icon:active{transform:scale(.92);}
   .mast-lang{position:absolute;top:env(safe-area-inset-top);left:6px;font-size:16px;}
 
   .card{
     background:rgba(255,255,255,.96);border:1.5px solid var(--card-line);border-radius:26px;
-    padding:20px 18px;margin-bottom:16px;box-shadow:0 10px 26px var(--shadow);backdrop-filter:blur(6px);
+    padding:20px 18px;margin-bottom:16px;box-shadow:0 10px 26px var(--shadow);
   }
   .eyebrow{
-    font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-size:17px;letter-spacing:.4px;color:var(--ink);font-weight:400;
+    font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-size:17px;letter-spacing:.01em;color:var(--ink);font-weight:400;
     margin-bottom:16px;display:flex;align-items:center;gap:9px;
   }
   .eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--pink);flex:none;}
@@ -117,14 +118,14 @@
   }
   .stepper button:active{transform:scale(.9);}
   .stepper button:disabled{background:var(--card-line);color:#b3b6bd;box-shadow:none;}
-  .stepper .count{width:96px;text-align:center;font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-size:60px;font-weight:400;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:0;}
-  .sub-c{text-align:center;font-size:13px;color:var(--ink-soft);font-weight:600;}
+  .stepper .count{width:96px;text-align:center;font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-size:60px;font-weight:400;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.02em;}
+  .sub-c{text-align:center;font-size:13px;color:var(--ink-soft);font-weight:500;}
 
   .btn{width:100%;border:none;border-radius:18px;padding:17px;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:.01em;transition:transform .08s, filter .15s;}
   .btn:active{transform:scale(.98);}
   .btn-primary{background:var(--pink);color:#3a2f00;box-shadow:0 8px 20px rgba(242,194,0,.34);}
   .btn-yellow{background:#F2FB6E;color:var(--ink);box-shadow:0 8px 20px rgba(242,251,110,.4);}
-  .btn-start{background:var(--ink);color:#fff;box-shadow:0 6px 14px rgba(20,20,25,.24);font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-weight:400;font-size:20px;letter-spacing:.4px;}
+  .btn-start{background:var(--ink);color:#fff;box-shadow:0 6px 14px rgba(20,20,25,.24);font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-weight:400;font-size:20px;letter-spacing:.01em;}
   .btn-start:active{transform:scale(.98);}
   .btn-ghost{background:#fff;border:2px solid var(--card-line);color:var(--ink-soft);}
   .btn-row{display:flex;gap:10px;}
@@ -141,7 +142,7 @@
   .toggle button{flex:1;border:none;background:transparent;color:var(--ink-soft);font-family:inherit;font-size:14px;font-weight:700;padding:12px 6px;border-radius:12px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;}
   .toggle button.on{background:#fff;color:var(--ink);box-shadow:0 3px 8px var(--shadow);}
 
-  .rank{display:flex;align-items:center;gap:14px;padding:15px 14px;border-radius:20px;margin-bottom:11px;background:#fff;border:2px solid var(--card-line);position:relative;transition:transform .25s, box-shadow .25s, border-color .25s;}
+  .rank{display:flex;align-items:center;gap:14px;padding:15px 14px;border-radius:20px;margin-bottom:11px;background:#fff;border:2px solid var(--card-line);position:relative;transition:box-shadow .25s, border-color .25s;}
   .rank.leader{border-color:var(--pink);background:linear-gradient(100deg,#fff8dc,#fff 70%);box-shadow:0 8px 22px rgba(242,194,0,.26);}
   .rank.phase10{display:block;}
   .rank-top{display:flex;align-items:center;gap:14px;width:100%;}
@@ -154,8 +155,9 @@
   .rank .pts{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.02em;}
   .rank.leader .pts{color:var(--pink-deep);}
 
-  .phase-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
-  .phase-chip{width:28px;height:28px;flex:none;border-radius:9px;border:none;background:#eef0f3;color:var(--ink-soft);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s,transform .08s;}
+  .phase-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px;}
+  .phase-chip{position:relative;width:40px;height:40px;flex:none;border-radius:12px;border:none;background:#eef0f3;color:var(--ink-soft);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s,transform .08s;}
+  .phase-chip::after{content:"";position:absolute;inset:-2px;} /* Trefferfläche 44 × 44 */
   .phase-chip:active{transform:scale(.88);}
   .phase-chip.done{background:var(--lime);color:#fff;}
 
@@ -164,8 +166,8 @@
   .entry-row{display:flex;align-items:center;gap:13px;margin-bottom:12px;}
   .entry-row .nm{flex:1;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .entry-row input{width:112px;flex:none;}
-  .entry-row .prior{font-size:13px;color:#a3a7b0;font-weight:600;font-variant-numeric:tabular-nums;flex:none;width:74px;text-align:right;}
-  .entry-row .prior b{color:var(--ink-soft);font-weight:700;}
+  .entry-row .prior{font-size:13px;color:var(--ink-soft);font-weight:500;font-variant-numeric:tabular-nums;flex:none;width:74px;text-align:right;}
+  .entry-row .prior b{color:var(--ink);font-weight:700;}
 
   .gamesel{display:flex;align-items:center;gap:10px;}
   .gamesel select{
@@ -185,11 +187,11 @@
   .gamesel .info:active{transform:scale(.92);background:#eef0f3;}
 
   .rules-body{max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-bottom:16px;}
-  .rules-body h4{margin:0 0 6px;font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-weight:400;font-size:24px;letter-spacing:.4px;color:var(--ink);}
-  .rules-body .lead{margin:0 0 14px;color:var(--ink-soft);font-size:14px;font-weight:600;}
+  .rules-body h4{margin:0 0 6px;font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-weight:400;font-size:24px;letter-spacing:0;color:var(--ink);}
+  .rules-body .lead{margin:0 0 14px;color:var(--ink-soft);font-size:14px;font-weight:500;}
   .rules-body ul{margin:0;padding-left:0;list-style:none;}
   .rules-body li{
-    position:relative;padding:11px 12px 11px 40px;margin-bottom:9px;font-size:14.5px;font-weight:600;line-height:1.45;
+    position:relative;padding:11px 12px 11px 40px;margin-bottom:9px;font-size:14.5px;font-weight:500;line-height:1.45;
     background:#f2f3f5;border-radius:14px;color:var(--ink);
   }
   .rules-body li::before{
@@ -201,12 +203,12 @@
   .round-block{border:2px solid var(--card-line);border-radius:18px;margin-bottom:11px;overflow:hidden;background:#fff;}
   .round-head{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;}
   .round-head .rnum{font-weight:700;font-size:13px;letter-spacing:.04em;color:#fff;background:var(--grape);padding:6px 11px;border-radius:10px;flex:none;}
-  .round-head .summary{flex:1;font-size:13px;color:var(--ink-soft);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .round-head .summary{flex:1;font-size:13px;color:var(--ink-soft);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .round-head .chev{color:var(--ink-soft);font-size:14px;transition:transform .2s;}
   .round-block.open .chev{transform:rotate(90deg);}
   .round-body{display:none;padding:4px 14px 14px;}
   .round-block.open .round-body{display:block;}
-  .rb-line{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1.5px solid #eef0f3;font-size:15px;font-weight:600;}
+  .rb-line{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1.5px solid #eef0f3;font-size:15px;font-weight:500;}
   .rb-line:last-of-type{border-bottom:none;}
   .rb-line .v{font-variant-numeric:tabular-nums;font-weight:700;}
   .rb-line .v.pos{color:var(--lime);}
@@ -214,20 +216,20 @@
   .round-actions{display:flex;gap:9px;margin-top:12px;}
   .round-actions .btn{flex:1;}
 
-  .empty{text-align:center;color:var(--ink-soft);font-weight:600;padding:26px 8px;font-size:14px;}
+  .empty{text-align:center;color:var(--ink-soft);font-weight:500;padding:26px 8px;font-size:14px;}
   .empty .big{font-size:30px;display:block;margin-bottom:8px;}
 
-  .footer-note{text-align:center;font-size:12px;color:#a3a7b0;margin-top:10px;font-weight:600;}
+  .footer-note{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:10px;font-weight:500;}
 
-  .footer-donate{text-align:center;font-size:12px;line-height:1.5;color:#a3a7b0;font-weight:500;font-style:italic;margin-top:22px;padding:0 24px;}
-  .footer-donate a{color:#a3a7b0;font-weight:600;text-decoration:underline;text-underline-offset:2px;text-decoration-color:#c7c9d1;}
-  .footer-donate a:hover{color:var(--ink-soft);}
-  .footer-donate a.accent{color:#c4cf00;font-weight:700;text-decoration-color:#c4cf00;}
-  .footer-donate a.accent:hover{color:#a9b300;}
+  .footer-donate{text-align:center;font-size:12px;line-height:1.5;color:var(--ink-soft);font-weight:500;font-style:italic;margin-top:22px;padding:0 24px;}
+  .footer-donate a{color:var(--ink-soft);font-weight:600;text-decoration:underline;text-underline-offset:2px;text-decoration-color:#c7c9d1;}
+  .footer-donate a:hover{color:var(--ink);}
+  .footer-donate a.accent{color:#666c00;font-weight:700;text-decoration-color:#666c00;}
+  .footer-donate a.accent:hover{color:#4f5400;}
 
   .seo-block{margin-top:8px;}
-  .seo-block h2{font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-weight:400;font-size:20px;letter-spacing:.3px;color:var(--ink);margin:0 0 10px;}
-  .seo-block p{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--ink-soft);font-weight:600;}
+  .seo-block h2{font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-weight:400;font-size:20px;letter-spacing:0;color:var(--ink);margin:0 0 10px;}
+  .seo-block p{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--ink-soft);font-weight:500;}
   .seo-block p:last-child{margin-bottom:0;}
 
   .totline{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1.5px solid #eef0f3;}
@@ -237,13 +239,14 @@
   .dock{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(244,245,247,0),var(--bg) 42%);padding:24px 16px calc(16px + env(safe-area-inset-bottom));z-index:40;}
   .dock-inner{max-width:560px;margin:0 auto;}
 
-  .scrim{position:fixed;inset:0;background:rgba(20,22,28,.45);backdrop-filter:blur(3px);z-index:50;display:none;align-items:flex-end;justify-content:center;}
+  .scrim{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;}
+  .scrim::before{content:"";position:absolute;inset:0;background:rgba(20,22,28,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:var(--p,1);} /* Abdunklung folgt der Sheet-Position */
   .scrim.show{display:flex;}
-  .sheet{width:100%;max-width:560px;background:var(--cream);border:1.5px solid var(--card-line);border-bottom:none;border-top-left-radius:26px;border-top-right-radius:26px;padding:18px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(20,22,28,.16);animation:rise .24s cubic-bezier(.2,.8,.2,1);}
-  @keyframes rise{from{transform:translateY(60px);}to{transform:translateY(0);}}
-  .grab{width:44px;height:5px;border-radius:999px;background:var(--card-line);margin:4px auto 16px;}
-  .sheet h3{margin:0 0 6px;font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-size:24px;font-weight:400;letter-spacing:.02em;color:var(--ink);}
-  .sheet p{margin:0 0 18px;color:var(--ink-soft);font-size:14px;font-weight:600;}
+  .sheet{position:relative;width:100%;max-width:560px;background:var(--cream);border:1.5px solid var(--card-line);border-bottom:none;border-top-left-radius:26px;border-top-right-radius:26px;padding:18px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(20,22,28,.16);}
+  .grab{position:relative;width:44px;height:5px;border-radius:999px;background:var(--card-line);margin:4px auto 16px;touch-action:none;cursor:grab;}
+  .grab::after{content:"";position:absolute;inset:-16px -70px;} /* große Greiffläche */
+  .sheet h3{margin:0 0 6px;font-family:'Tanker','Avenir Next',system-ui,sans-serif;font-size:24px;font-weight:400;letter-spacing:0;color:var(--ink);touch-action:none;}
+  .sheet p{margin:0 0 18px;color:var(--ink-soft);font-size:14px;font-weight:500;}
 
   .animal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;max-height:44vh;overflow-y:auto;margin-bottom:16px;padding:2px 2px 2px 0;}
   .animal-opt{aspect-ratio:1;border:2px solid var(--card-line);border-radius:14px;background:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .15s, background .15s, transform .08s;}
@@ -253,7 +256,87 @@
 
   .hidden{display:none !important;}
 
-  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+  .toast{position:fixed;left:50%;width:max-content;top:calc(12px + env(safe-area-inset-top));z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:8px 8px 8px 18px;border-radius:16px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;box-shadow:0 10px 26px rgba(20,22,28,.28);transform:translate(-50%,calc(-100% - 40px));transition:transform .35s cubic-bezier(.2,.8,.3,1);}
+  .toast.show{transform:translate(-50%,0);}
+  .toast:not(.show){pointer-events:none;}
+  .toast button{flex:none;border:none;border-radius:11px;min-height:40px;padding:0 14px;background:#F2FB6E;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:transform .08s;}
+  .toast button:active{transform:scale(.96);}
+
+  /* ===== Kniffel: Spielblock als Tabelle – alle Spieler auf einen Blick ===== */
+  .card:has(#kniffel-block:not(.hidden)){background:#fff;} /* deckend, damit die feste Namensspalte nahtlos wirkt */
+  .k-table.compact .k-lab small{display:none;}
+  .k-table.compact .k-subrow .k-lab small{display:block;}
+  .k-table.compact .k-lab b{font-size:14px;}
+  .k-table.compact .k-ph{min-width:48px;font-size:11.5px;}
+  .k-table.compact .k-ph .nm{max-width:56px;}
+  .k-table.compact .k-cell{min-width:44px;font-size:16px;}
+  .k-table.compact .k-totrow td{font-size:19px;}
+  .k-stlabel{margin:22px 0 10px;padding-top:18px;border-top:1.5px solid #eef0f3;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);}
+  .k-status{display:flex;align-items:center;gap:8px;min-height:30px;margin:-6px 0 8px;font-size:14px;font-weight:500;color:var(--ink-soft);}
+  .k-status b{color:var(--ink);font-weight:700;}
+  .k-scroll{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .k-scroll::-webkit-scrollbar{display:none;}
+  .k-table{position:relative;width:100%;border-collapse:separate;border-spacing:0;}
+  .k-table th,.k-table td{padding:3px 2px;}
+  .k-lab{position:sticky;left:0;z-index:2;background:#fff;text-align:left;font-weight:600;padding:5px 8px 5px 2px !important;width:1%;}
+  .k-lab b{display:block;font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.005em;}
+  .k-lab small{display:block;font-size:11.5px;font-weight:500;color:var(--ink-soft);white-space:nowrap;}
+  .k-ph{padding:8px 2px 6px !important;text-align:center;font-size:12.5px;font-weight:600;color:var(--ink-soft);transition:color .2s;min-width:58px;vertical-align:bottom;}
+  .k-ph.on{color:var(--ink);font-weight:700;}
+  .k-ph .an{display:block;font-size:20px;line-height:1.2;}
+  .k-ph .nm{display:block;max-width:84px;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .k-table tbody tr > *{border-top:1px solid #eff0f3;}
+  .k-table td{text-align:center;}
+  .dg .die{width:16px;height:16px;margin-right:6px;vertical-align:-2px;}
+  .k-cell{width:100%;min-width:50px;height:42px;border:none;border-radius:11px;background:transparent;font:inherit;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;padding:0;transition:background .12s,transform .08s;}
+  .k-cell:active{transform:scale(.92);background:rgba(20,22,28,.07);}
+  .k-cell.empty{color:#d3d5da;font-size:18px;font-weight:700;} /* offene Felder anderer Spieler: nur ein leiser Punkt */
+  .k-cell.empty.turn{color:var(--pink-deep);font-size:20px;font-weight:500;border:2px dashed #e9c64a;}
+  .k-cell.struck{color:#a6a9b2;font-size:14px;font-weight:500;} /* gestrichen ist kein Fehler – neutral statt rot */
+  .k-secrow th{white-space:nowrap;padding-top:16px !important;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);}
+  .k-table tbody tr.k-secrow > *{border-top:none;}
+  .k-subrow th b{font-size:14px;}
+  .k-table tbody tr.k-subrow > *{background:#f7f8f9;border-top-color:#eceef1;}
+  .k-table tbody tr.k-subrow > td{background:rgba(20,22,28,.03);} /* transparent, damit die Zug-Markierung durchscheint */
+  .k-subrow td{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;height:42px;}
+  .k-meter{display:block;width:30px;height:3px;margin:4px auto 0;border-radius:999px;background:#e3e5e9;overflow:hidden;}
+  .k-meter i{display:block;height:100%;border-radius:999px;background:var(--pink);}
+  .k-meter.ok i{background:var(--lime);}
+  .k-subrow td small{font-size:11.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap;}
+  .k-subrow td .ok{color:var(--lime);}
+  .k-table tbody tr.k-totrow > *{border-top:2px solid var(--card-line);padding-top:10px;padding-bottom:6px;}
+  .k-totrow th b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;}
+  .k-totrow td{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;transition:color .2s;}
+  .k-totrow td.lead{color:var(--pink-deep);}
+
+  .k-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;}
+  .k-grid.sums{grid-template-columns:repeat(6,1fr);gap:7px;}
+  .k-chip{min-height:58px;border-radius:15px;border:2px solid var(--card-line);background:#fff;font:inherit;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;cursor:pointer;transition:transform .08s,background .12s,border-color .12s,color .12s;}
+  .k-grid.sums .k-chip{min-height:46px;font-size:18px;border-radius:13px;}
+  .k-chip small{font-size:11.5px;font-weight:600;color:var(--ink-soft);}
+  .k-chip:active{transform:scale(.92);background:#f2f3f5;}
+  .k-chip.par{border-color:var(--pink);background:#fffbe6;}
+  .k-chip.cur,.k-foot .btn.cur{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .k-chip.cur small{color:#cfd2d8;}
+  .k-dice{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;}
+  .k-die{min-height:52px;border-radius:13px;border:2px solid var(--card-line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;transition:transform .08s,background .12s;}
+  .k-die:active{transform:scale(.9);background:#f2f3f5;}
+  .k-die:disabled{opacity:.35;}
+  .k-read{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin:6px 0 10px;font-size:14px;font-weight:500;color:var(--ink-soft);}
+  .k-die .die{width:30px;height:30px;}
+  .k-read .seq{display:flex;align-items:center;gap:4px;color:var(--ink);}
+  .k-read .seq .die{width:22px;height:22px;}
+  .k-read .seq b{font-size:17px;margin-left:6px;}
+  .k-read button{flex:none;border:none;background:#eef0f3;border-radius:11px;min-width:44px;min-height:40px;font-size:16px;cursor:pointer;color:var(--ink);}
+  .k-fixed{margin-bottom:10px;font-size:22px;}
+  .k-foot{margin-top:0;}
+
+  /* Reduzierte Bewegung: sanfte Überblendungen statt Bewegung – Druck-Feedback bleibt */
+  @media (prefers-reduced-motion:reduce){
+    .round-head .chev{transition:none;}
+    .toast{transform:translate(-50%,0);opacity:0;transition:opacity .2s;}
+    .toast.show{opacity:1;}
+  }
 </style>
 </head>
 <body>
@@ -325,6 +408,11 @@
   <section id="view-game" class="hidden">
     <div class="card">
       <div class="eyebrow" id="standings-eyebrow">Standings · Round 0</div>
+      <div class="hidden" id="kniffel-block">
+        <div class="k-status" id="k-status"></div>
+        <div class="k-scroll" id="k-scroll"><table class="k-table" id="k-table"></table></div>
+        <div class="k-stlabel" data-i18n="k_standings">Standings</div>
+      </div>
       <div id="standings"></div>
       <div class="totline">
         <span class="k" data-i18n="game_label">Game</span>
@@ -336,7 +424,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="history-card">
       <div class="eyebrow" data-i18n="round_history">Round history</div>
       <div id="history"></div>
     </div>
@@ -358,6 +446,8 @@
     <button class="btn btn-start" id="open-round" data-i18n="add_round_btn">+ Add round</button>
   </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="scrim" id="round-scrim">
   <div class="sheet">
@@ -431,6 +521,15 @@
   </div>
 </div>
 
+<div class="scrim" id="kniffel-scrim">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 id="k-title">Full House</h3>
+    <p id="k-sub"></p>
+    <div id="k-body"></div>
+  </div>
+</div>
+
 <div class="scrim" id="rules-scrim">
   <div class="sheet">
     <div class="grab"></div>
@@ -440,6 +539,125 @@
 </div>
 
 <script>
+/* ===================== Physik & Sheets ===================== */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+// Feder nach Apples Modell: damping (1 = kein Überschwingen) + response (Sekunden, keine feste Dauer)
+function spring({from, to, velocity=0, damping=1, response=.35, onUpdate, onDone, restDelta=.5, restSpeed=10}){
+  const k = Math.pow(2*Math.PI/response, 2), c = 4*Math.PI*damping/response;
+  let x = from, v = velocity, last = null, raf = 0, alive = true;
+  const tick = now => {
+    if(!alive) return;
+    if(last === null) last = now;
+    const dt = Math.min(.05, (now-last)/1000); last = now;
+    const n = Math.max(1, Math.ceil(dt/.004)), h = dt/n;
+    for(let i=0;i<n;i++){ const a = -k*(x-to) - c*v; v += a*h; x += v*h; }
+    if(Math.abs(v) < restSpeed && Math.abs(x-to) < restDelta){ x = to; alive = false; onUpdate(x); if(onDone) onDone(); return; }
+    onUpdate(x);
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  return { stop(){ alive = false; cancelAnimationFrame(raf); } };
+}
+function projectMomentum(v, rate=.998){ return (v/1000)*rate/(1-rate); }
+function rubberband(d, dim, k=.55){ return (d*dim*k)/(dim+k*Math.abs(d)); }
+function velocityTracker(){
+  let pts = [];
+  return {
+    reset(){ pts = []; },
+    add(y){ const t = performance.now(); pts.push({y,t}); while(pts.length>2 && t-pts[0].t>100) pts.shift(); },
+    get(){
+      if(pts.length<2) return 0;
+      const a = pts[0], b = pts[pts.length-1];
+      if(performance.now()-b.t > 80) return 0;
+      return (b.y-a.y) / Math.max(.001, (b.t-a.t)/1000);
+    }
+  };
+}
+
+// Sheets: kommen per Feder herein, gehen denselben Weg hinaus, lassen sich am Griff wegziehen
+const sheetStack = [];
+function sheetDist(scrim, st){
+  const r = scrim.querySelector(".sheet").getBoundingClientRect();
+  return Math.max(200, window.innerHeight - (r.top - st.y));
+}
+function renderSheet(scrim, st){
+  const sheet = scrim.querySelector(".sheet");
+  const p = Math.max(0, Math.min(1, 1 - st.y/st.h));
+  if(reduceMotion.matches && !st.dragging){ sheet.style.transform = ""; scrim.style.opacity = p; scrim.style.setProperty("--p", 1); }
+  else { sheet.style.transform = "translate3d(0,"+st.y+"px,0)"; scrim.style.opacity = ""; scrim.style.setProperty("--p", p); }
+}
+function openSheet(scrim){
+  const st = scrim._st || (scrim._st = {y:0, h:1});
+  if(st.anim) st.anim.stop();
+  const wasShown = scrim.classList.contains("show");
+  scrim.classList.add("show");
+  scrim.style.pointerEvents = "";
+  const i = sheetStack.indexOf(scrim); if(i>=0) sheetStack.splice(i,1);
+  sheetStack.push(scrim);
+  if(!wasShown){ scrim.querySelector(".sheet").style.transform = ""; st.y = 0; st.h = sheetDist(scrim, st); st.y = st.h; }  // sonst: vom aktuellen Wert weiter
+  renderSheet(scrim, st);
+  st.anim = spring({from:st.y, to:0, response:.35, onUpdate:y=>{ st.y = y; renderSheet(scrim, st); }});
+}
+function closeSheet(scrim, after){
+  const st = scrim._st;
+  if(!st || !scrim.classList.contains("show")) return;
+  if(st.anim) st.anim.stop();
+  const i = sheetStack.indexOf(scrim); if(i>=0) sheetStack.splice(i,1);
+  scrim.style.pointerEvents = "none";
+  const velocity = st.releaseV || 0; st.releaseV = 0;
+  st.h = sheetDist(scrim, st);
+  st.anim = spring({from:st.y, to:st.h, velocity, response:.3, onUpdate:y=>{ st.y = y; renderSheet(scrim, st); },
+    onDone:()=>{ scrim.classList.remove("show"); scrim.style.pointerEvents = ""; if(after) after(); }});
+}
+function bindSheetDrag(scrim){
+  const sheet = scrim.querySelector(".sheet"), vt = velocityTracker();
+  let d = null;
+  sheet.addEventListener("pointerdown", e=>{
+    if(!e.target.closest(".grab, h3")) return;
+    const st = scrim._st; if(!st || sheetStack[sheetStack.length-1] !== scrim) return;
+    if(st.anim) st.anim.stop();
+    st.h = sheetDist(scrim, st);
+    d = {id:e.pointerId, oy:e.clientY - st.y}; st.dragging = true;
+    vt.reset(); vt.add(e.clientY);
+    try{ sheet.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  sheet.addEventListener("pointermove", e=>{
+    if(!d || e.pointerId !== d.id) return;
+    const st = scrim._st, raw = e.clientY - d.oy;
+    vt.add(e.clientY);
+    st.y = raw < 0 ? -rubberband(-raw, st.h) : raw;   // nach oben: weicher Widerstand
+    renderSheet(scrim, st);
+  });
+  const end = e=>{
+    if(!d || e.pointerId !== d.id) return;
+    d = null;
+    const st = scrim._st; st.dragging = false;
+    const v = e.type === "pointercancel" ? 0 : vt.get();
+    if(st.y + projectMomentum(v) > st.h*.5){ st.releaseV = Math.max(0, v); if(scrim._dismiss) scrim._dismiss(); return; }
+    st.anim = spring({from:st.y, to:0, velocity:v, damping:.8, response:.3, onUpdate:y=>{ st.y = y; renderSheet(scrim, st); }});
+  };
+  sheet.addEventListener("pointerup", end);
+  sheet.addEventListener("pointercancel", end);
+}
+document.addEventListener("keydown", e=>{
+  if(e.key !== "Escape" || !sheetStack.length) return;
+  const top = sheetStack[sheetStack.length-1];
+  if(top._dismiss) top._dismiss();
+});
+// iOS Safari zeigt :active-Feedback nur, wenn ein touchstart-Listener existiert
+document.addEventListener("touchstart", ()=>{}, {passive:true});
+
+// Toast mit optionaler Aktion (z. B. Rückgängig)
+let toastTimer;
+function showToast(msg, actionLabel, action){
+  const el = document.getElementById("toast");
+  el.innerHTML = '<span>'+esc(msg)+'</span>' + (actionLabel ? '<button type="button">'+esc(actionLabel)+'</button>' : '');
+  if(actionLabel) el.querySelector("button").onclick = ()=>{ hideToast(); action(); };
+  el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, actionLabel ? 5000 : 2400);
+}
+function hideToast(){ clearTimeout(toastTimer); document.getElementById("toast").classList.remove("show"); }
+
 const PALETTE = ["#2f6bd6","#f2c200","#5b8cff","#c99a00","#8fb2e6","#ffd23d","#1c4ba8","#4a8de0","#7dc0ff","#ffe08a"];
 const STORE = "tallyard.v3";
 
@@ -518,8 +736,8 @@ const STR = {
   confirm_newgame_msg:{en:"This clears all players and rounds. Can't be undone.", de:"Das löscht alle Spieler und Runden. Kann nicht rückgängig gemacht werden."},
   keep_it:{en:"Keep it", de:"Behalten"},
   yes_do_it:{en:"Yes, do it", de:"Ja, machen"},
-  confirm_delete_title:{en:(n)=>"Delete round "+n+"?", de:(n)=>"Runde "+n+" löschen?"},
-  confirm_delete_msg:{en:"This round's points will be removed and totals recalculated.", de:"Die Punkte dieser Runde werden entfernt und die Summen neu berechnet."},
+  round_deleted:{en:(n)=>"Round "+n+" deleted", de:(n)=>"Runde "+n+" gelöscht"},
+  undo_btn:{en:"Undo", de:"Rückgängig"},
   empty_history:{en:'No rounds yet. Tap "Add round" to begin.', de:'Noch keine Runden. Tippe auf „Runde hinzufügen“, um zu starten.'},
 
   donate_title:{en:"Support No Pen with a coffee ☕", de:"Unterstütze No Pen mit einem Kaffee ☕"},
@@ -549,7 +767,36 @@ const STR = {
   most_wins_tag:{en:"most wins", de:"meiste gewinnen"},
   fewest_wins_tag:{en:"fewest wins", de:"wenigste gewinnen"},
   phases_first_tag:{en:"10 phases first", de:"zuerst 10 Phasen"},
-  got_it:{en:"Got it", de:"Verstanden"}
+  got_it:{en:"Got it", de:"Verstanden"},
+
+  kniffel_note:{en:"Automatic with Kniffel: highest total after 13 rounds wins.", de:"Bei Kniffel automatisch: die höchste Summe nach 13 Runden gewinnt."},
+  k_block_round:{en:(n)=>"Score sheet · Round "+n+"/13", de:(n)=>"Spielblock · Runde "+n+"/13"},
+  k_standings:{en:"Standings", de:"Punktestand"},
+  k_turn:{en:"Their turn", de:"Ist dran"},
+  k_status_short:{en:(n)=>"<b>"+n+"</b>'s turn", de:(n)=>"<b>"+n+"</b> ist dran"},
+  k_status_turn:{en:(n)=>"<b>"+n+"</b>'s turn — tap a box in the highlighted column", de:(n)=>"<b>"+n+"</b> ist dran — Feld in der markierten Spalte antippen"},
+  k_status_done:{en:"Game over — congrats!", de:"Spiel beendet — Glückwunsch!"},
+  k_upper:{en:"Upper section", de:"Oberer Teil"},
+  k_lower:{en:"Lower section", de:"Unterer Teil"},
+  k_upper_sum:{en:"Upper total", de:"Summe oben"},
+  k_bonus:{en:"Bonus", de:"Bonus"},
+  k_bonus_hint:{en:"+35 at 63", de:"+35 ab 63"},
+  k_need:{en:(n)=>n+" to go", de:(n)=>"noch "+n},
+  k_total:{en:"Total", de:"Gesamt"},
+  k_open:{en:"open", de:"offen"},
+  k_struck:{en:"crossed out", de:"gestrichen"},
+  k_par:{en:(v)=>"Par "+v, de:(v)=>"Soll "+v},
+  k_dice_tip:{en:"Don't want to add up? Tap the 5 dice.", de:"Keine Lust zu rechnen? Tippe die 5 Würfel an."},
+  k_backspace:{en:"Remove last die", de:"Letzten Würfel entfernen"},
+  k_score:{en:(v)=>"Score "+v, de:(v)=>v+" eintragen"},
+  k_strike:{en:"Cross out", de:"Streichen"},
+  k_clear:{en:"Clear box", de:"Feld leeren"},
+  k_entered:{en:(n,c,v)=>n+" · "+c+": "+v, de:(n,c,v)=>n+" · "+c+": "+v},
+  k_cleared:{en:(n,c)=>n+" · "+c+" cleared", de:(n,c)=>n+" · "+c+" geleert"},
+  k_struck_msg:{en:(n,c)=>n+" · "+c+" crossed out", de:(n,c)=>n+" · "+c+" gestrichen"},
+  k_winner:{en:(n,v)=>"🎉 "+n+" wins with "+v, de:(n,v)=>"🎉 "+n+" gewinnt mit "+v},
+  k_foot:{en:(p,r)=>p+" player"+(p===1?"":"s")+" · round "+r+" of 13", de:(p,r)=>p+" Spieler · Runde "+r+" von 13"},
+  k_progress:{en:(n)=>n+"/13 boxes", de:(n)=>n+"/13 Felder"}
 };
 
 function t(key, ...args){
@@ -633,8 +880,84 @@ const GAMES = {
         "Schaffen mehrere Spieler alle 10 Phasen in derselben Runde, gewinnt wer die wenigsten Punkte hat."
       ]
     }
+  },
+  kniffel: {
+    name:{en:"Kniffel (dice)", de:"Kniffel"},
+    hint:{en:"Dice classic. Tap a box, pick the value — no typing.", de:"Würfelklassiker. Feld antippen, Wert wählen — ohne Tippen."},
+    defaultWin:"high",
+    rules:{
+      en:[
+        "On your turn, roll five dice up to three times, then score exactly one box.",
+        "No Pen knows whose turn it is: tap the box, pick the value, done. The sheet then moves on to the next player.",
+        "Upper section: only the matching dice count. 63 or more up top earns a 35-point bonus — par is three of each number.",
+        "Three of a kind, four of a kind and chance count all pips. Tip: tap the dice and No Pen adds them up.",
+        "Full house 25, small straight 30, large straight 40, Kniffel (five alike) 50.",
+        "If nothing fits, cross out a box (0 points). After 13 rounds the highest total wins."
+      ],
+      de:[
+        "Wer dran ist, würfelt bis zu dreimal mit fünf Würfeln und trägt dann genau ein Feld ein.",
+        "No Pen weiß, wer dran ist: Feld antippen, Wert wählen — fertig. Danach springt der Block zum nächsten Spieler.",
+        "Oben zählen nur die passenden Würfel. Mit 63 oder mehr oben gibt es 35 Bonuspunkte — das Soll ist dreimal jede Zahl.",
+        "Dreierpasch, Viererpasch und Chance zählen alle Augen. Tipp: Würfel antippen, No Pen rechnet zusammen.",
+        "Full House 25, kleine Straße 30, große Straße 40, Kniffel 50.",
+        "Passt nichts, wird ein Feld gestrichen (0 Punkte). Nach 13 Runden gewinnt die höchste Summe."
+      ]
+    }
   }
 };
+
+/* ===================== Kniffel ===================== */
+// Würfel als SVG statt Unicode (⚀–⚅ fallen je nach Schrift winzig aus)
+const PIPS = {1:[[12,12]],2:[[7.5,7.5],[16.5,16.5]],3:[[7,7],[12,12],[17,17]],4:[[7.5,7.5],[16.5,7.5],[7.5,16.5],[16.5,16.5]],
+  5:[[7,7],[17,7],[12,12],[7,17],[17,17]],6:[[7.5,6.5],[16.5,6.5],[7.5,12],[16.5,12],[7.5,17.5],[16.5,17.5]]};
+function dieSvg(n){
+  return '<svg class="die" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/>'
+    + PIPS[n].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2" fill="currentColor"/>').join("") + '</svg>';
+}
+const K_CATS = [
+  {type:"upper", face:1, name:{en:"Ones", de:"Einer"}},
+  {type:"upper", face:2, name:{en:"Twos", de:"Zweier"}},
+  {type:"upper", face:3, name:{en:"Threes", de:"Dreier"}},
+  {type:"upper", face:4, name:{en:"Fours", de:"Vierer"}},
+  {type:"upper", face:5, name:{en:"Fives", de:"Fünfer"}},
+  {type:"upper", face:6, name:{en:"Sixes", de:"Sechser"}},
+  {type:"sum", name:{en:"Three of a kind", de:"Dreierpasch"}, hint:{en:"3 alike · all pips", de:"3 gleiche · alle Augen"}},
+  {type:"sum", name:{en:"Four of a kind", de:"Viererpasch"}, hint:{en:"4 alike · all pips", de:"4 gleiche · alle Augen"}},
+  {type:"fixed", pts:25, name:{en:"Full house", de:"Full House"}, hint:{en:"3 + 2 alike · 25", de:"3 + 2 gleiche · 25"}},
+  {type:"fixed", pts:30, name:{en:"Small straight", de:"Kleine Straße"}, hint:{en:"4 in a row · 30", de:"4 in Folge · 30"}},
+  {type:"fixed", pts:40, name:{en:"Large straight", de:"Große Straße"}, hint:{en:"5 in a row · 40", de:"5 in Folge · 40"}},
+  {type:"fixed", pts:50, name:{en:"Kniffel", de:"Kniffel"}, hint:{en:"5 alike · 50", de:"5 gleiche · 50"}},
+  {type:"sum", name:{en:"Chance", de:"Chance"}, hint:{en:"all pips", de:"alle Augen"}}
+];
+const catName = c => c.name[lang];
+const catHint = c => c.type==="upper" ? t("k_par", c.face*3) : c.hint[lang];
+const isKniffel = () => state.game === "kniffel";
+function kEnsure(){
+  const n = state.players.length;
+  const k = state.kniffel;
+  if(!k || !Array.isArray(k.scores) || k.scores.length !== n)
+    state.kniffel = {scores: state.players.map(()=> Array(K_CATS.length).fill(null)), turn:0};
+  return state.kniffel;
+}
+function kSheet(pi){
+  const s = kEnsure().scores[pi];
+  let up = 0, low = 0, par = 0, filled = 0;
+  K_CATS.forEach((c,ci)=>{
+    const v = s[ci]; if(v == null) return;
+    filled++;
+    if(c.type === "upper"){ up += v; par += v - c.face*3; } else low += v;
+  });
+  const bonus = up >= 63 ? 35 : 0;
+  return {up, low, bonus, par, filled, total: up + bonus + low};
+}
+const kRoundsDone = () => state.players.length ? Math.min(...state.players.map((_,i)=> kSheet(i).filled)) : 0;
+const kAnyFilled = () => state.players.some((_,i)=> kSheet(i).filled > 0);
+const kFinished = () => kRoundsDone() === K_CATS.length;
+function kNextTurn(pi){
+  const k = kEnsure(), n = state.players.length;
+  for(let j=1;j<=n;j++){ const q = (pi+j)%n; if(k.scores[q].some(v=> v==null)) return q; }
+  return -1;
+}
 
 let state = load() || {screen:"setup", playerCount:3, names:["","",""], animals:[], winMode:"high", game:"standard", players:[], rounds:[], openRounds:{}, phases:{}};
 if(!state.game) state.game = "standard";
@@ -680,8 +1003,8 @@ function renderSetup(){
   const hint = document.getElementById("game-hint");
   if(hint) hint.textContent = GAMES[state.game].hint[lang];
   const isPhases = state.game === "phase10";
-  document.getElementById("winmode-card").classList.toggle("disabled", isPhases);
-  document.getElementById("winmode-note").textContent = isPhases ? t("phase10_note") : "";
+  document.getElementById("winmode-card").classList.toggle("disabled", isPhases || isKniffel());
+  document.getElementById("winmode-note").textContent = isPhases ? t("phase10_note") : isKniffel() ? t("kniffel_note") : "";
 }
 
 document.getElementById("inc").onclick = ()=>{ if(state.playerCount<10){state.playerCount++; save(); renderSetup();} };
@@ -696,29 +1019,43 @@ document.getElementById("game-info").onclick = ()=> showRules(state.game);
 
 document.getElementById("start").onclick = ()=>{
   state.players = state.names.map((n,i)=>({name:(n && n.trim()) ? n.trim() : t("player_placeholder",i+1), color:PALETTE[i%PALETTE.length], animal: state.animals[i] || animalFor(i)}));
-  state.rounds = []; state.openRounds = {}; state.phases = {}; state.screen = "game"; save(); renderAll();
+  state.rounds = []; state.openRounds = {}; state.phases = {}; state.kniffel = null; state.screen = "game";
+  if(isKniffel()){ state.winMode = "high"; kEnsure(); }
+  document.getElementById("standings").innerHTML = "";
+  save(); renderAll();
   fetch("/track-game", { method: "POST" }).catch(()=>{});
 };
 
-function totals(){ return state.players.map((_,pi)=> state.rounds.reduce((sum,r)=> sum + (Number(r[pi])||0), 0)); }
+function totals(){
+  if(isKniffel()) return state.players.map((_,pi)=> kSheet(pi).total);
+  return state.players.map((_,pi)=> state.rounds.reduce((sum,r)=> sum + (Number(r[pi])||0), 0));
+}
 
 function renderStandings(){
   const tot = totals();
-  const isPhases = state.game === "phase10";
+  const isPhases = state.game === "phase10", isK = isKniffel();
+  const played = isK ? kRoundsDone() : state.rounds.length;
+  const started = isK ? kAnyFilled() : state.rounds.length > 0;
   const order = state.players.map((p,i)=>({...p, idx:i, total:tot[i], done: isPhases ? phasesCompleted(i) : 0}));
-  const key = p => isPhases ? (p.done*1000000 - p.total) : (state.winMode==="high" ? p.total : -p.total);
+  const key = p => isPhases ? (p.done*1000000 - p.total) : (isK || state.winMode==="high" ? p.total : -p.total);
   order.sort((a,b)=> key(b)-key(a));
-  document.getElementById("standings-eyebrow").innerHTML = t("standings_round", state.rounds.length);
-  document.getElementById("winmode-label").textContent = isPhases ? t("phases_win_condition") : (state.winMode==="high" ? t("most_points") : t("fewest_points"));
-  document.getElementById("toggle-win").classList.toggle("hidden", isPhases);
+  document.getElementById("standings-eyebrow").innerHTML = isK ? t("k_block_round", Math.min(K_CATS.length, played+1)) : t("standings_round", played);
+  document.getElementById("winmode-label").textContent = isPhases ? t("phases_win_condition") : (isK || state.winMode==="high" ? t("most_points") : t("fewest_points"));
+  document.getElementById("toggle-win").classList.toggle("hidden", isPhases || isK);
   const gl = document.getElementById("game-label"); if(gl) gl.innerHTML = GAMES[state.game].name[lang]+" ⓘ";
-  const box = document.getElementById("standings"); box.innerHTML = "";
+  const box = document.getElementById("standings");
+  // FLIP: alte Positionen merken, damit Reihen bei Platzwechseln sichtbar wandern
+  const before = new Map();
+  if(!reduceMotion.matches) box.querySelectorAll(".rank").forEach(el=>{ if(el.offsetParent) before.set(el.dataset.idx, el.getBoundingClientRect().top); });
+  box.innerHTML = "";
   let place=0,last=null;
   order.forEach((p,i)=>{ const k=key(p); if(k!==last){place=i+1;last=k;} p.place=place; });
   order.forEach((p,i)=>{
     const row = document.createElement("div");
-    row.className = "rank" + (i===0 && state.rounds.length>0 ? " leader":"") + (isPhases ? " phase10":"");
-    const sub = isPhases ? t("phases_completed", p.done) : (state.rounds.length===0 ? t("ready") : (p.place===1?t("leading"):t("place_suffix", p.place)));
+    row.className = "rank" + (i===0 && started ? " leader":"") + (isPhases ? " phase10":"");
+    row.dataset.idx = p.idx;
+    let sub = isPhases ? t("phases_completed", p.done) : (!started ? t("ready") : (p.place===1?t("leading"):t("place_suffix", p.place)));
+    if(isK && started) sub += " · " + t("k_progress", kSheet(p.idx).filled);
     if(!p.animal) p.animal = animalFor(p.idx);
     row.innerHTML = '<div class="rank-top"><button type="button" class="medal" aria-label="'+esc(t("animal_change_aria_named", p.name))+'" title="'+esc(t("animal_change_title"))+'">'+p.animal+'</button><div class="who"><div class="nm">'+esc(p.name)+'</div><div class="sub">'+sub+'</div></div><div class="pts">'+p.total+'</div></div>';
     row.querySelector(".medal").onclick = ()=> openAnimalPicker("game", p.idx);
@@ -736,6 +1073,13 @@ function renderStandings(){
       row.appendChild(chips);
     }
     box.appendChild(row);
+  });
+  box.querySelectorAll(".rank").forEach(el=>{
+    const prev = before.get(el.dataset.idx); if(prev==null) return;
+    const dy = prev - el.getBoundingClientRect().top;
+    if(Math.abs(dy) < 1) return;
+    el.style.transform = "translateY("+dy+"px)";
+    spring({from:dy, to:0, response:.45, onUpdate:v=>{ el.style.transform = v ? "translateY("+v+"px)" : ""; }});
   });
 }
 
@@ -760,14 +1104,16 @@ function renderHistory(){
     actions.innerHTML = '<button class="btn btn-ghost btn-sm" data-edit="'+ri+'">'+esc(t("edit_btn"))+'</button><button class="btn btn-ghost btn-sm" data-del="'+ri+'">'+esc(t("delete_btn"))+'</button>';
     body.appendChild(actions);
     actions.querySelector("[data-edit]").onclick = ()=> openRound(ri);
-    actions.querySelector("[data-del]").onclick = ()=> confirmDelete(ri);
+    actions.querySelector("[data-del]").onclick = ()=> deleteRound(ri);
     block.appendChild(head); block.appendChild(body); box.appendChild(block);
   }
 }
 
 function renderGameFoot(){
   const n = state.rounds.length;
-  document.getElementById("game-foot").textContent = t("game_foot", state.players.length, n);
+  document.getElementById("game-foot").textContent = isKniffel()
+    ? t("k_foot", state.players.length, Math.min(K_CATS.length, kRoundsDone()+1))
+    : t("game_foot", state.players.length, n);
 }
 
 const roundScrim = document.getElementById("round-scrim");
@@ -803,10 +1149,11 @@ function openRound(ri){
     row.appendChild(prior);
     roundFields.appendChild(row);
   });
-  roundScrim.classList.add("show");
+  openSheet(roundScrim);
   setTimeout(()=>{ const f=roundFields.querySelector("input"); if(f) f.focus(); },140);
 }
-function closeRound(){ roundScrim.classList.remove("show"); editingIndex=null; }
+function closeRound(){ closeSheet(roundScrim); editingIndex=null; }
+roundScrim._dismiss = closeRound;
 
 document.getElementById("open-round").onclick = ()=> openRound(null);
 document.getElementById("round-cancel").onclick = closeRound;
@@ -823,32 +1170,41 @@ let confirmAction = null;
 function askConfirm(title,msg,fn){
   document.getElementById("confirm-title").textContent=title;
   document.getElementById("confirm-msg").textContent=msg;
-  confirmAction=fn; confirmScrim.classList.add("show");
+  confirmAction=fn; openSheet(confirmScrim);
 }
-document.getElementById("confirm-no").onclick = ()=>{ confirmScrim.classList.remove("show"); confirmAction=null; };
-document.getElementById("confirm-yes").onclick = ()=>{ confirmScrim.classList.remove("show"); if(confirmAction) confirmAction(); confirmAction=null; };
-confirmScrim.addEventListener("click", e=>{ if(e.target===confirmScrim){confirmScrim.classList.remove("show");confirmAction=null;} });
+function closeConfirm(){ closeSheet(confirmScrim); confirmAction=null; }
+confirmScrim._dismiss = closeConfirm;
+document.getElementById("confirm-no").onclick = closeConfirm;
+document.getElementById("confirm-yes").onclick = ()=>{ const fn=confirmAction; closeConfirm(); if(fn) fn(); };
+confirmScrim.addEventListener("click", e=>{ if(e.target===confirmScrim) closeConfirm(); });
 
-function confirmDelete(ri){
-  askConfirm(t("confirm_delete_title", ri+1), t("confirm_delete_msg"), ()=>{
-    state.rounds.splice(ri,1); state.openRounds={}; save(); renderStandings(); renderHistory(); renderGameFoot();
+// Runde löschen: sofort, mit Rückgängig statt Rückfrage
+function refreshGame(){ save(); renderStandings(); renderHistory(); renderGameFoot(); }
+function deleteRound(ri){
+  const removed = state.rounds[ri], openBefore = {...state.openRounds}, players = state.players;
+  state.rounds.splice(ri,1); state.openRounds={}; refreshGame();
+  showToast(t("round_deleted", ri+1), t("undo_btn"), ()=>{
+    if(state.players !== players) return; // inzwischen neues Spiel
+    state.rounds.splice(ri,0,removed); state.openRounds = openBefore; refreshGame();
   });
 }
 
 document.getElementById("toggle-win").onclick = ()=>{ state.winMode = state.winMode==="high" ? "low":"high"; save(); renderStandings(); };
 function newGameConfirm(){
   askConfirm(t("confirm_newgame_title"), t("confirm_newgame_msg"), ()=>{
-    state.screen="setup"; state.rounds=[]; state.players=[]; state.openRounds={}; state.phases={}; save(); renderAll();
+    state.screen="setup"; state.rounds=[]; state.players=[]; state.openRounds={}; state.phases={}; state.kniffel=null; save(); renderAll();
   });
 }
 document.getElementById("new-game").onclick = newGameConfirm;
 document.getElementById("mast-newgame").onclick = newGameConfirm;
 
 const donateScrim = document.getElementById("donate-scrim");
-document.getElementById("mast-coffee").onclick = ()=> donateScrim.classList.add("show");
-document.getElementById("donate-no").onclick = ()=> donateScrim.classList.remove("show");
-document.getElementById("donate-yes").addEventListener("click", ()=> donateScrim.classList.remove("show"));
-donateScrim.addEventListener("click", e=>{ if(e.target===donateScrim) donateScrim.classList.remove("show"); });
+const closeDonate = ()=> closeSheet(donateScrim);
+donateScrim._dismiss = closeDonate;
+document.getElementById("mast-coffee").onclick = ()=> openSheet(donateScrim);
+document.getElementById("donate-no").onclick = closeDonate;
+document.getElementById("donate-yes").addEventListener("click", closeDonate);
+donateScrim.addEventListener("click", e=>{ if(e.target===donateScrim) closeDonate(); });
 
 const FEEDBACK_ENDPOINT = "https://formspree.io/f/xwlewplj";
 const feedbackScrim = document.getElementById("feedback-scrim");
@@ -862,16 +1218,14 @@ function openFeedback(){
   feedbackForm.classList.remove("hidden");
   feedbackSuccess.classList.add("hidden");
   feedbackError.classList.add("hidden");
-  feedbackScrim.classList.add("show");
+  openSheet(feedbackScrim);
 }
-function closeFeedback(){ feedbackScrim.classList.remove("show"); }
+function closeFeedback(){ closeSheet(feedbackScrim); }
+feedbackScrim._dismiss = closeFeedback;
 
 document.getElementById("mast-feedback").onclick = openFeedback;
 document.getElementById("feedback-close").onclick = closeFeedback;
 feedbackScrim.addEventListener("click", e=>{ if(e.target===feedbackScrim) closeFeedback(); });
-document.addEventListener("keydown", e=>{
-  if(e.key==="Escape" && feedbackScrim.classList.contains("show")) closeFeedback();
-});
 
 feedbackForm.addEventListener("submit", async (e)=>{
   e.preventDefault();
@@ -909,9 +1263,10 @@ function openAnimalPicker(context, index){
   animalGrid.innerHTML = ANIMALS_ALL.map(a=>
     '<button type="button" class="animal-opt'+(a===current?" selected":"")+'" data-animal="'+a+'" aria-label="'+a+'">'+a+'</button>'
   ).join("");
-  animalScrim.classList.add("show");
+  openSheet(animalScrim);
 }
-function closeAnimalPicker(){ animalScrim.classList.remove("show"); animalPickerCtx=null; }
+function closeAnimalPicker(){ closeSheet(animalScrim); animalPickerCtx=null; }
+animalScrim._dismiss = closeAnimalPicker;
 animalGrid.addEventListener("click", e=>{
   const btn = e.target.closest(".animal-opt");
   if(!btn || !animalPickerCtx) return;
@@ -925,7 +1280,6 @@ animalGrid.addEventListener("click", e=>{
 });
 document.getElementById("animal-cancel").onclick = closeAnimalPicker;
 animalScrim.addEventListener("click", e=>{ if(e.target===animalScrim) closeAnimalPicker(); });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape" && animalScrim.classList.contains("show")) closeAnimalPicker(); });
 
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 function fmt(v){v=Number(v)||0; return v>0?"+"+v:""+v;}
@@ -939,11 +1293,165 @@ function showRules(key){
     + '<p class="lead">'+g.hint[lang]+'</p><ul>'
     + g.rules[lang].map(r=>'<li>'+r+'</li>').join('') + '</ul>';
   document.getElementById("rules-content").innerHTML = html;
-  rulesScrim.classList.add("show");
+  openSheet(rulesScrim);
 }
-document.getElementById("rules-close").onclick = ()=> rulesScrim.classList.remove("show");
-rulesScrim.addEventListener("click", e=>{ if(e.target===rulesScrim) rulesScrim.classList.remove("show"); });
+const closeRules = ()=> closeSheet(rulesScrim);
+rulesScrim._dismiss = closeRules;
+document.getElementById("rules-close").onclick = closeRules;
+rulesScrim.addEventListener("click", e=>{ if(e.target===rulesScrim) closeRules(); });
 document.getElementById("game-label").onclick = ()=> showRules(state.game);
+
+/* Kniffel: Tabelle – Kategorien als Zeilen, Spieler als Spalten. Wer dran ist, zeigt eine Markierung,
+   die nach jedem Eintrag per Feder zur nächsten Spalte gleitet. Jede Zelle ist ein Tap-Ziel, kein Eingabefeld. */
+let kScrollTimer = null;
+const kScroll = document.getElementById("k-scroll"), kTable = document.getElementById("k-table");
+function renderKniffel(popCi, popPi, hlDelay){
+  const k = kEnsure(), n = state.players.length;
+  const status = document.getElementById("k-status");
+  status.innerHTML = k.turn < 0 ? '<span>'+esc(t("k_status_done"))+'</span>'
+    : '<span>'+(kAnyFilled() ? t("k_status_short", esc(state.players[k.turn].name)) : t("k_status_turn", esc(state.players[k.turn].name)))+'</span>';
+
+  const sheets = state.players.map((_,i)=> kSheet(i));
+  let h = '<thead><tr><th class="k-lab"></th>' + state.players.map((p,i)=>
+    '<th class="k-ph'+(i===k.turn?' on':'')+'" data-pi="'+i+'" scope="col"><span class="an">'+p.animal+'</span><span class="nm">'+esc(p.name)+'</span></th>').join("") + '</tr></thead><tbody>';
+  const sec = label => '<tr class="k-secrow"><th class="k-lab" scope="rowgroup">'+esc(label)+'</th><td colspan="'+n+'"></td></tr>';
+  h += sec(t("k_upper"));
+  K_CATS.forEach((c,ci)=>{
+    if(ci === 6){
+      h += '<tr class="k-subrow"><th class="k-lab" scope="row"><b>'+esc(t("k_upper_sum"))+'</b><small>/ 63</small></th>'
+        + sheets.map(sh=>'<td>'+sh.up+'<span class="k-meter'+(sh.bonus?' ok':'')+'"><i style="width:'+Math.min(100, sh.up/63*100)+'%"></i></span></td>').join("") + '</tr>'
+        + '<tr class="k-subrow"><th class="k-lab" scope="row"><b>'+esc(t("k_bonus"))+'</b><small>'+esc(t("k_bonus_hint"))+'</small></th>'
+        + sheets.map(sh=>'<td>'+(sh.bonus ? '<span class="ok">+35</span>' : '<small>'+esc(n >= 4 ? "−"+(63-sh.up) : t("k_need", 63-sh.up))+'</small>')+'</td>').join("") + '</tr>'
+        + sec(t("k_lower"));
+    }
+    const glyph = c.type === "upper" ? '<span class="dg">'+dieSvg(c.face)+'</span>' : '';
+    h += '<tr><th class="k-lab" scope="row"><b>'+glyph+esc(catName(c))+'</b><small>'+esc(catHint(c))+'</small></th>';
+    state.players.forEach((p,pi)=>{
+      const v = k.scores[pi][ci];
+      const cls = v == null ? " empty"+(pi===k.turn ? " turn":"") : v === 0 ? " struck" : "";
+      const said = v == null ? t("k_open") : v === 0 ? t("k_struck") : v;
+      h += '<td><button type="button" class="k-cell'+cls+'" data-pi="'+pi+'" data-ci="'+ci+'" aria-label="'+esc(p.name+", "+catName(c)+": "+said)+'">'
+        + (v == null ? (pi===k.turn ? "+" : "·") : v === 0 ? "✕" : v) + '</button></td>';
+    });
+    h += '</tr>';
+  });
+  const best = Math.max(...sheets.map(sh=> sh.total)), anyPts = best > 0;
+  h += '<tr class="k-totrow"><th class="k-lab" scope="row"><b>'+esc(t("k_total"))+'</b></th>' + sheets.map(sh=>'<td'+(anyPts && sh.total===best?' class="lead"':'')+'>'+sh.total+'</td>').join("") + '</tr></tbody>';
+  kTable.innerHTML = h;
+  kTable.classList.toggle("compact", n >= 4); // ab 4 Spielern: Hinweise ausblenden, Spalten schmaler
+
+  // Frisch eingetragener Wert „landet“ mit leichtem Federn
+  if(popCi != null && !reduceMotion.matches){
+    const el = kTable.querySelector('.k-cell[data-pi="'+popPi+'"][data-ci="'+popCi+'"]');
+    if(el) spring({from:.55, to:1, damping:.6, response:.35, restDelta:.002, restSpeed:.02, onUpdate:sc=>{ el.style.transform = sc===1 ? "" : "scale("+sc+")"; }});
+  }
+  clearTimeout(kScrollTimer);
+  if(hlDelay) kScrollTimer = setTimeout(kScrollToTurn, hlDelay); else kScrollToTurn();
+}
+// Bei vielen Spielern die Spalte, die dran ist, ins Bild holen
+function kScrollToTurn(){
+  const k = state.kniffel;
+  const th = k && k.turn >= 0 ? kTable.querySelector('th.k-ph[data-pi="'+k.turn+'"]') : null;
+  if(!th || !th.offsetWidth) return;
+  const x = th.offsetLeft, w = th.offsetWidth, lab = kTable.querySelector(".k-lab"), lw = lab ? lab.offsetWidth : 0;
+  if(x < kScroll.scrollLeft + lw || x + w > kScroll.scrollLeft + kScroll.clientWidth)
+    kScroll.scrollTo({left: Math.max(0, x - lw - 8), behavior: reduceMotion.matches ? "auto" : "smooth"});
+}
+kTable.addEventListener("click", e=>{
+  const cell = e.target.closest(".k-cell");
+  if(cell) openKPick(+cell.dataset.pi, +cell.dataset.ci);
+});
+
+const kScrim = document.getElementById("kniffel-scrim");
+const kBody = document.getElementById("k-body");
+let kPick = null;
+function openKPick(pi, ci){
+  const c = K_CATS[ci], cur = kEnsure().scores[pi][ci], p = state.players[pi];
+  kPick = {pi, ci, dice:[], locked:false};
+  document.getElementById("k-title").textContent = catName(c);
+  document.getElementById("k-sub").textContent = p.animal + " " + p.name + " · " + catHint(c);
+  let html = "";
+  if(c.type === "upper"){
+    html += '<div class="k-grid">';
+    for(let n=1;n<=5;n++){
+      const v = n*c.face;
+      html += '<button type="button" class="k-chip'+(n===3?' par':'')+(cur===v?' cur':'')+'" data-v="'+v+'">'+v+'<small>'+n+'×'+dieSvg(c.face)+'</small></button>';
+    }
+    html += '</div>';
+  }else if(c.type === "sum"){
+    html += '<div class="k-dice">'+[1,2,3,4,5,6].map(n=>'<button type="button" class="k-die" data-die="'+n+'" aria-label="'+n+'">'+dieSvg(n)+'</button>').join("")+'</div>'
+      + '<div class="k-read" id="k-read"></div><div class="k-grid sums">';
+    for(let v=5;v<=30;v++) html += '<button type="button" class="k-chip'+(cur===v?' cur':'')+'" data-v="'+v+'">'+v+'</button>';
+    html += '</div>';
+  }else{
+    html += '<button type="button" class="btn btn-start k-fixed" data-v="'+c.pts+'">'+esc(t("k_score", c.pts))+'</button>';
+  }
+  html += '<div class="btn-row k-foot">'
+    + (cur != null ? '<button type="button" class="btn btn-ghost btn-sm" data-clear>'+esc(t("k_clear"))+'</button>' : '')
+    + '<button type="button" class="btn btn-ghost btn-sm'+(cur===0?' cur':'')+'" data-v="0">'+esc(t("k_strike"))+'</button></div>';
+  kBody.innerHTML = html;
+  kRenderDice();
+  openSheet(kScrim);
+}
+function kRenderDice(){
+  const read = document.getElementById("k-read");
+  if(!read || !kPick) return;
+  const d = kPick.dice;
+  kBody.querySelectorAll(".k-die").forEach(b=> b.disabled = d.length >= 5);
+  if(!d.length){ read.textContent = t("k_dice_tip"); return; }
+  const sum = d.reduce((a,b)=>a+b,0);
+  read.innerHTML = '<span class="seq">'+d.map(x=>dieSvg(x)).join("")+'<b>= '+sum+'</b></span><button type="button" data-back aria-label="'+esc(t("k_backspace"))+'">⌫</button>';
+}
+kBody.addEventListener("click", e=>{
+  if(!kPick || kPick.locked) return;
+  const die = e.target.closest("[data-die]");
+  if(die){
+    if(kPick.dice.length >= 5) return;
+    kPick.dice.push(+die.dataset.die); kRenderDice();
+    if(kPick.dice.length === 5){
+      // Fünf Würfel komplett: Summe aufleuchten lassen, dann eintragen
+      const sum = kPick.dice.reduce((a,b)=>a+b,0);
+      kBody.querySelectorAll(".k-chip.cur").forEach(x=> x.classList.remove("cur"));
+      const chip = kBody.querySelector('.k-chip[data-v="'+sum+'"]'); if(chip) chip.classList.add("cur");
+      kPick.locked = true;
+      setTimeout(()=> commitK(sum), 280);
+    }
+    return;
+  }
+  if(e.target.closest("[data-back]")){ kPick.dice.pop(); kRenderDice(); return; }
+  if(e.target.closest("[data-clear]")){ commitK(null); return; }
+  const b = e.target.closest("[data-v]");
+  if(b){ b.classList.add("cur"); commitK(+b.dataset.v); }
+});
+function closeKPick(){ closeSheet(kScrim); kPick = null; }
+kScrim._dismiss = closeKPick;
+kScrim.addEventListener("click", e=>{ if(e.target===kScrim) closeKPick(); });
+
+function commitK(val){
+  if(!kPick) return;
+  const {pi, ci} = kPick; kPick = null;
+  const k = kEnsure(), prev = k.scores[pi][ci], snapTurn = k.turn;
+  if(prev === val){ closeSheet(kScrim); return; }
+  k.scores[pi][ci] = val;
+  if(val != null && prev == null && pi === k.turn) k.turn = kNextTurn(pi);
+  if(val == null && k.turn < 0) k.turn = pi;
+  if(navigator.vibrate) navigator.vibrate(8);
+  save(); closeSheet(kScrim);
+  // Erst landet der Wert, dann rückt der nächste Spieler ins Bild
+  renderStandings(); renderKniffel(val == null ? null : ci, pi, k.turn !== snapTurn ? 380 : 0); renderGameFoot();
+
+  const c = K_CATS[ci], name = state.players[pi].name;
+  let msg = val == null ? t("k_cleared", name, catName(c)) : val === 0 ? t("k_struck_msg", name, catName(c)) : t("k_entered", name, catName(c), val);
+  if(kFinished()){
+    const tot = totals(), best = Math.max(...tot);
+    msg = t("k_winner", state.players.filter((_,i)=> tot[i]===best).map(p=>p.name).join(" & "), best);
+  }
+  showToast(msg, t("undo_btn"), ()=>{
+    if(state.kniffel !== k) return; // inzwischen neues Spiel
+    k.scores[pi][ci] = prev; k.turn = snapTurn;
+    save(); renderStandings(); renderKniffel(); renderGameFoot();
+  });
+}
 
 function renderAll(){
   const setup = document.getElementById("view-setup");
@@ -951,9 +1459,13 @@ function renderAll(){
   const dock = document.getElementById("dock");
   const mastNewgame = document.getElementById("mast-newgame");
   if(state.screen==="game" && state.players.length){
-    setup.classList.add("hidden"); game.classList.remove("hidden"); dock.classList.remove("hidden");
+    const isK = isKniffel();
+    setup.classList.add("hidden"); game.classList.remove("hidden"); dock.classList.toggle("hidden", isK);
     mastNewgame.classList.remove("hidden");
+    document.getElementById("kniffel-block").classList.toggle("hidden", !isK);
+    document.getElementById("history-card").classList.toggle("hidden", isK);
     renderStandings(); renderHistory(); renderGameFoot();
+    if(isK) renderKniffel();
   }else{
     state.screen="setup";
     setup.classList.remove("hidden"); game.classList.add("hidden"); dock.classList.add("hidden");
@@ -982,6 +1494,8 @@ function setLang(l){
   applyI18n();
 }
 mastLangBtn.onclick = ()=> setLang(lang==="en" ? "de" : "en");
+
+document.querySelectorAll(".scrim").forEach(bindSheetDrag);
 
 applyI18n();
 </script>
