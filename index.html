@@ -271,7 +271,6 @@
   .k-table.compact .k-ph .nm{max-width:56px;}
   .k-table.compact .k-cell{min-width:44px;font-size:16px;}
   .k-table.compact .k-totrow td{font-size:19px;}
-  .k-stlabel{margin:22px 0 10px;padding-top:18px;border-top:1.5px solid #eef0f3;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);}
   .k-status{display:flex;align-items:center;gap:8px;min-height:30px;margin:-6px 0 8px;font-size:14px;font-weight:500;color:var(--ink-soft);}
   .k-status b{color:var(--ink);font-weight:700;}
   .k-scroll{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
@@ -411,7 +410,6 @@
       <div class="hidden" id="kniffel-block">
         <div class="k-status" id="k-status"></div>
         <div class="k-scroll" id="k-scroll"><table class="k-table" id="k-table"></table></div>
-        <div class="k-stlabel" data-i18n="k_standings">Standings</div>
       </div>
       <div id="standings"></div>
       <div class="totline">
@@ -771,7 +769,6 @@ const STR = {
 
   kniffel_note:{en:"Automatic with Kniffel: highest total after 13 rounds wins.", de:"Bei Kniffel automatisch: die höchste Summe nach 13 Runden gewinnt."},
   k_block_round:{en:(n)=>"Score sheet · Round "+n+"/13", de:(n)=>"Spielblock · Runde "+n+"/13"},
-  k_standings:{en:"Standings", de:"Punktestand"},
   k_turn:{en:"Their turn", de:"Ist dran"},
   k_status_short:{en:(n)=>"<b>"+n+"</b>'s turn", de:(n)=>"<b>"+n+"</b> ist dran"},
   k_status_turn:{en:(n)=>"<b>"+n+"</b>'s turn — tap a box in the highlighted column", de:(n)=>"<b>"+n+"</b> ist dran — Feld in der markierten Spalte antippen"},
@@ -1463,6 +1460,7 @@ function renderAll(){
     setup.classList.add("hidden"); game.classList.remove("hidden"); dock.classList.toggle("hidden", isK);
     mastNewgame.classList.remove("hidden");
     document.getElementById("kniffel-block").classList.toggle("hidden", !isK);
+    document.getElementById("standings").classList.toggle("hidden", isK); // Kniffel: Summen stehen schon in der Tabelle
     document.getElementById("history-card").classList.toggle("hidden", isK);
     renderStandings(); renderHistory(); renderGameFoot();
     if(isK) renderKniffel();
