@@ -63,7 +63,7 @@ body::after{ /* Mesa-Silhouette unten */
 
 /* ---------- Kopf ---------- */
 header{position:relative;z-index:1;width:100%;text-align:center;padding:30px 0 26px;}
-h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-weight:400;font-size:42px;font-size:clamp(32px,10vw,44px);line-height:.95;text-wrap:balance;letter-spacing:.5px;color:var(--lemon);text-shadow:0 3px 14px rgba(0,0,0,.35);}
+h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-weight:400;font-size:42px;font-size:clamp(32px,10vw,44px);line-height:.95;text-wrap:balance;letter-spacing:-.01em;color:var(--lemon);text-shadow:0 3px 14px rgba(0,0,0,.35);}
 .pill{
   position:absolute;top:28px;display:flex;align-items:center;gap:6px;
   height:34px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);
@@ -71,6 +71,7 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
   color:#fff;font:700 14px/1 var(--sans);cursor:pointer;
 }
 .pill.sound{right:0;width:34px;padding:0;justify-content:center;font-size:16px;}
+.pill.sound::after{content:"";position:absolute;inset:-5px;} /* Trefferfläche 44 × 44 */
 
 /* ---------- Stapel ---------- */
 .stage{position:relative;width:var(--cw);height:calc(var(--cw) * 1.4);flex:none;margin-top:auto;}
@@ -87,8 +88,6 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
 .under.u2{transform:rotate(2.6deg) translate(6px,10px);}
 
 .card{position:absolute;inset:0;perspective:1400px;touch-action:none;cursor:pointer;container-type:inline-size;}
-.card.dealing{animation:deal .38s cubic-bezier(.2,.8,.3,1) both;}
-@keyframes deal{from{transform:translateY(-26px) scale(.94) rotate(-2deg);opacity:0;}to{transform:none;opacity:1;}}
 .card-inner{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.25,1);}
 .card.flipped .card-inner{transform:rotateY(180deg);}
 .face{
@@ -145,7 +144,7 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
 .btns{width:var(--cw);display:flex;gap:10px;margin-top:8px;flex:none;}
 .btn{
   flex:1;height:58px;border:0;border-radius:18px;cursor:pointer;
-  font-family:var(--display);font-size:19px;letter-spacing:.3px;transition:transform .08s,opacity .2s;
+  font-family:var(--display);font-size:19px;letter-spacing:.01em;transition:transform .08s,opacity .2s;
 }
 .btn:active{transform:scale(.97);}
 .btn:disabled{opacity:.38;pointer-events:none;}
@@ -166,12 +165,17 @@ h1{margin:0 auto;max-width:calc(100% - 84px);font-family:var(--display);font-wei
   background:var(--charcoal);color:#fff;padding:12px 18px;border-radius:14px;z-index:20;
   font:700 15px var(--sans);box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.3,1);
   max-width:calc(100vw - 32px);text-align:center;
+  display:flex;align-items:center;gap:14px;
 }
 .toast.show{transform:translate(-50%,0);}
+.toast:not(.show){pointer-events:none;}
+.toast button{flex:none;border:0;border-radius:11px;min-height:40px;padding:0 14px;background:var(--lemon);color:var(--charcoal);font:700 14px var(--sans);cursor:pointer;}
+.toast button:active{transform:scale(.96);}
 
 @media (prefers-reduced-motion:reduce){
-  .card-inner{transition-duration:.01s;}
-  .card.dealing{animation:none;}
+  .card-inner{transition:transform .01s;}
+  .toast{transform:translate(-50%,0);opacity:0;transition:opacity .2s;}
+  .toast.show{opacity:1;}
 }
 @media (max-width:380px), (max-height:700px){
   .btn{font-size:16px;letter-spacing:0;} .btns{width:min(var(--cw) + 24px, 100%);} .foot{width:min(var(--cw) + 24px, 100%);font-size:12px;} .link{font-size:12px;}
@@ -524,11 +528,50 @@ function buzz(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} 
 /* =====================================================================
    Ziehen
    ===================================================================== */
+/* =====================================================================
+   Physik – Federn wie bei Apple (Dämpfung + Response statt Dauer)
+   ===================================================================== */
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function spring({from,to,velocity=0,damping=1,response=.4,onUpdate,onDone,restDelta=.5,restSpeed=10}){
+  const k=Math.pow(2*Math.PI/response,2), c=4*Math.PI*damping/response;
+  let x=from, v=velocity, last=null, raf=0, alive=true;
+  const tick=now=>{
+    if(!alive) return;
+    if(last===null) last=now;
+    const dt=Math.min(.05,(now-last)/1000); last=now;
+    const n=Math.max(1,Math.ceil(dt/.004)), h=dt/n;
+    for(let i=0;i<n;i++){ const a=-k*(x-to)-c*v; v+=a*h; x+=v*h; }
+    if(Math.abs(v)<restSpeed && Math.abs(x-to)<restDelta){ x=to; alive=false; onUpdate(x); if(onDone) onDone(); return; }
+    onUpdate(x);
+    raf=requestAnimationFrame(tick);
+  };
+  raf=requestAnimationFrame(tick);
+  return {stop(){ alive=false; cancelAnimationFrame(raf); }};
+}
+/* Wohin würde der Schwung die Karte tragen? (Apples Projektionsformel) */
+function projectMomentum(v,rate=.99){ return (v/1000)*rate/(1-rate); }
+/* Weicher Widerstand statt harter Grenze */
+function rubberband(d,dim,k=.55){ return (d*dim*k)/(dim+k*Math.abs(d)); }
+/* Geschwindigkeit aus den letzten ~100 ms Zeigerbewegung */
+function velocityTracker(){
+  let pts=[];
+  return {
+    reset(){ pts=[]; },
+    add(x,y){ const t=performance.now(); pts.push({x,y,t}); while(pts.length>2 && t-pts[0].t>100) pts.shift(); },
+    get(){
+      if(pts.length<2) return {vx:0,vy:0};
+      const a=pts[0], b=pts[pts.length-1];
+      if(performance.now()-b.t>80) return {vx:0,vy:0}; // Finger stand still
+      const dt=Math.max(.001,(b.t-a.t)/1000);
+      return {vx:(b.x-a.x)/dt, vy:(b.y-a.y)/dt};
+    }
+  };
+}
+
 const $=id=>document.getElementById(id);
 const stage=$('stage'), hint=$('hint'), juke=$('juke'), jukeInput=$('jukeInput'),
       passBtn=$('passBtn'), doneBtn=$('doneBtn');
-let cur=null;      // {card, el, flipped}
-let busy=false;
+let cur=null;      // {card, el, flipped, x, y, ax, ay, gone, yes, no}
 
 function pickNext(excludeId){
   let drawn=new Set(S.drawn);
@@ -558,7 +601,7 @@ function buildCard(card){
   const cat=CATS[card.kategorie]||{emoji:'🤠',tag:'',color:'#6e4326'};
   const t=textFor(card);
   const el=document.createElement('div');
-  el.className='card dealing';
+  el.className='card';
   el.setAttribute('role','button');
   el.setAttribute('aria-label','Karte aufdecken');
   el.innerHTML=`
@@ -576,86 +619,120 @@ function buildCard(card){
         <div class="stamp yes">DONE!</div><div class="stamp no">NEXT</div>
       </div>
     </div>`;
-  el.addEventListener('animationend',()=>el.classList.remove('dealing'),{once:true});
-  bindDrag(el);
   return el;
 }
 
-function deal(autoFlip=false, excludeId=null){
-  const card=pickNext(excludeId);
+/* Position einer Karte auf den Bildschirm bringen (nur transform → Compositor) */
+function place(c){
+  c.el.style.transform=`translate3d(${c.x}px,${c.y}px,0) rotate(${c.x*.05}deg)`;
+  if(c.flipped && !c.gone){
+    c.yes.style.opacity=Math.max(0,Math.min(1,c.x/90));
+    c.no.style.opacity=Math.max(0,Math.min(1,-c.x/90));
+  }
+  // Weggewischte Karte entfernen, sobald sie den Bildschirm verlassen hat
+  if(c.gone && Math.abs(c.x)>innerWidth/2+c.el.offsetWidth){ stopAnims(c); c.el.remove(); }
+}
+function stopAnims(c){ if(c.ax) c.ax.stop(); if(c.ay) c.ay.stop(); c.ax=c.ay=null; }
+/* X und Y als zwei unabhängige Federn – startet immer vom aktuellen Wert */
+function animateTo(c,tx,ty,{vx=0,vy=0,damping=1,response=.4,onDone}={}){
+  stopAnims(c);
+  let pending=2; const fin=()=>{ if(--pending===0 && onDone) onDone(); };
+  c.ax=spring({from:c.x,to:tx,velocity:vx,damping,response,onUpdate:v=>{c.x=v;place(c);},onDone:fin});
+  c.ay=spring({from:c.y,to:ty,velocity:vy,damping,response,onUpdate:v=>{c.y=v;place(c);},onDone:fin});
+}
+function settle(c,vx=0,vy=0){
+  if(reduceMotion.matches){ stopAnims(c); c.x=c.y=0; place(c); return; }
+  animateTo(c,0,0,{vx,vy,damping:.8,response:.4}); // leichtes Nachfedern, weil ein Wisch vorausging
+}
+
+function deal(autoFlip=false, excludeId=null, forced=null){
+  const card=forced||pickNext(excludeId);
   const el=buildCard(card);
+  const c={card, el, flipped:false, x:0, y:0, ax:null, ay:null, gone:false,
+           yes:el.querySelector('.stamp.yes'), no:el.querySelector('.stamp.no')};
   stage.appendChild(el);
-  cur={card, el, flipped:false};
-  setUI();
-  save();
-  if(autoFlip) setTimeout(flip, 240);
-}
-
-function flip(){
-  if(!cur || cur.flipped) return;
-  cur.flipped=true;
-  cur.el.classList.add('flipped');
-  cur.el.setAttribute('aria-label', cur.card.kategorie+': '+textFor(cur.card));
-  if(!S.drawn.includes(cur.card.id)) S.drawn.push(cur.card.id);
-  S.lastCat=cur.card.kategorie;
-  save();
-  sndFlip(); buzz(12);
-  busy=true; setTimeout(()=>{busy=false;},480);
-  setUI();
-}
-
-function resolve(kind){
-  if(!cur || !cur.flipped || busy) return;
-  busy=true;
-  const {card, el}=cur, dir=kind==='done'?1:-1;
-  if(kind==='done'){
-    sndDone(); buzz([10,40,18]);
-  } else { sndPass(); buzz(8); }
-  el.style.transition='transform .38s cubic-bezier(.5,0,.8,.4), opacity .38s';
-  el.style.transform=`translateX(${dir*130}vw) rotate(${dir*24}deg)`;
+  cur=c;
+  bindDrag(c);
+  // Austeilen: von oben einschweben – jederzeit greifbar, weil Feder statt Keyframe
   el.style.opacity='0';
-  setTimeout(()=>el.remove(),400);
+  if(!reduceMotion.matches){ c.y=-28; place(c); animateTo(c,0,0,{response:.45}); } else place(c);
+  requestAnimationFrame(()=>{ el.style.transition='opacity .25s'; el.style.opacity='1'; });
+  setUI();
+  save();
+  if(autoFlip) setTimeout(()=>{ if(cur===c) flip(c); }, 240);
+}
+
+function flip(c=cur, quiet=false){
+  if(!c || c.flipped || c.gone) return;
+  c.flipped=true;
+  c.el.classList.add('flipped');
+  c.el.setAttribute('aria-label', c.card.kategorie+': '+textFor(c.card));
+  if(!S.drawn.includes(c.card.id)) S.drawn.push(c.card.id);
+  S.lastCat=c.card.kategorie;
+  save();
+  if(!quiet){ sndFlip(); buzz(12); }
+  setUI();
+}
+
+/* Karte wegschicken – fliegt mit dem Schwung des Fingers weiter */
+function resolve(kind, vx=0, vy=0){
+  const c=cur;
+  if(!c || !c.flipped || c.gone) return;
+  const dir=kind==='done'?1:-1;
+  if(kind==='done'){ sndDone(); buzz([10,40,18]); } else { sndPass(); buzz(8); }
+  c.gone=true; cur=null;
+  c.el.style.pointerEvents='none'; c.el.style.zIndex='5'; c.el.removeAttribute('tabindex');
+  c.yes.style.opacity=dir>0?1:0; c.no.style.opacity=dir<0?1:0;
   jukeInput.value='';
-  setTimeout(()=>{ busy=false; deal(kind==='pass', card.id); }, 170);
+  if(reduceMotion.matches){
+    c.el.style.transition='opacity .2s'; c.el.style.opacity='0';
+    setTimeout(()=>c.el.remove(),220);
+  }else{
+    const speed=dir*Math.max(Math.abs(vx),1600);
+    const ty=c.y+Math.max(-220,Math.min(220,projectMomentum(vy)));
+    animateTo(c, dir*innerWidth*1.5, ty, {vx:speed, vy, response:.5, onDone:()=>c.el.remove()});
+  }
+  deal(kind==='pass', c.card.id); // nächste Karte sofort – keine Sperre
 }
 
 /* Wischen: verdeckt -> aufdecken, offen -> rechts erledigt / links weiter */
-function bindDrag(el){
+function bindDrag(c){
+  const el=c.el, vt=velocityTracker();
   let d=null;
   el.addEventListener('pointerdown',e=>{
-    if(busy || !cur || cur.el!==el) return;
-    d={x:e.clientX,y:e.clientY,dx:0,moved:false};
+    if(c.gone || cur!==c || d) return;
+    stopAnims(c);                      // mitten in der Bewegung greifen: dort weitermachen, wo sie gerade ist
+    d={id:e.pointerId, sx:e.clientX, sy:e.clientY, bx:c.x, by:c.y, moved:false};
+    vt.reset(); vt.add(e.clientX,e.clientY);
     try{ el.setPointerCapture(e.pointerId); }catch(_){}
-    el.style.transition='none';
   });
   el.addEventListener('pointermove',e=>{
-    if(!d) return;
-    d.dx=e.clientX-d.x;
-    if(Math.abs(d.dx)>6) d.moved=true;
-    if(!cur.flipped){
-      el.style.transform=`translateX(${d.dx*.25}px) rotate(${d.dx*.015}deg)`;
-    }else{
-      el.style.transform=`translateX(${d.dx}px) rotate(${d.dx*.05}deg)`;
-      const yes=el.querySelector('.stamp.yes'), no=el.querySelector('.stamp.no');
-      yes.style.opacity=Math.max(0,Math.min(1,d.dx/90));
-      no.style.opacity=Math.max(0,Math.min(1,-d.dx/90));
-    }
+    if(!d || e.pointerId!==d.id) return;
+    const dx=e.clientX-d.sx, dy=e.clientY-d.sy;
+    vt.add(e.clientX,e.clientY);
+    if(!d.moved && Math.hypot(dx,dy)>6) d.moved=true;
+    if(c.flipped){ c.x=d.bx+dx; c.y=d.by+dy; }               // 1:1 am Finger
+    else{ const w=el.offsetWidth; c.x=d.bx+rubberband(dx,w); c.y=d.by+rubberband(dy,w); } // verdeckt: Widerstand
+    place(c);
   });
   const end=e=>{
-    if(!d) return;
-    const dx=d.dx, moved=d.moved; d=null;
-    if(!cur.flipped){
-      el.style.transition='transform .25s'; el.style.transform='';
-      flip();
+    if(!d || e.pointerId!==d.id) return;
+    const moved=d.moved; d=null;
+    const cancel=e.type==='pointercancel';
+    let {vx,vy}=cancel?{vx:0,vy:0}:vt.get();
+    if(!c.flipped){
+      settle(c,vx*.3,vy*.3);
+      if(!cancel) flip(c);
       return;
     }
-    if(Math.abs(dx)>90 && e.type!=='pointercancel'){ resolve(dx>0?'done':'pass'); return; }
-    el.style.transition='transform .25s'; el.style.transform='';
-    el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);
+    // Ziel aus dem projizierten Endpunkt wählen, nicht aus dem Loslass-Punkt
+    const px=c.x+projectMomentum(vx);
+    if(!cancel && moved && Math.abs(px)>el.offsetWidth*.32){ resolve(px>0?'done':'pass', vx, vy); return; }
+    settle(c,vx,vy);
   };
   el.addEventListener('pointerup',end);
   el.addEventListener('pointercancel',end);
-  el.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && !cur.flipped){ e.preventDefault(); flip(); } });
+  el.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && !c.flipped){ e.preventDefault(); flip(c); } });
   el.tabIndex=0;
 }
 
@@ -673,20 +750,30 @@ function setUI(){
   hint.textContent=open ? '← next  ·  wischen  ·  done →' : 'Tippen oder wischen zum Aufdecken';
 }
 let toastT;
-function toast(msg){
-  const t=$('toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200);
+function toast(msg, actionLabel=null, action=null){
+  const t=$('toast');
+  t.innerHTML='<span>'+esc(msg)+'</span>'+(actionLabel?'<button type="button">'+esc(actionLabel)+'</button>':'');
+  if(actionLabel) t.querySelector('button').onclick=()=>{ clearTimeout(toastT); t.classList.remove('show'); action(); };
+  t.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'), actionLabel?5000:2200);
 }
 
 doneBtn.addEventListener('click',()=>resolve('done'));
 passBtn.addEventListener('click',()=>resolve('pass'));
 $('soundBtn').addEventListener('click',()=>{ S.sound=!S.sound; save(); setUI(); if(S.sound) sndFlip(); });
+/* Neu mischen sofort – mit Rückgängig statt Rückfrage */
+function dropCurrent(){ if(cur){ stopAnims(cur); cur.el.remove(); cur=null; } }
 $('reshuffle').addEventListener('click',()=>{
-  if(!confirm('Alle Karten zurück in den Stapel und neu mischen?')) return;
+  const snap={drawn:S.drawn.slice(), lastCat:S.lastCat, card:cur&&cur.card, flipped:!!(cur&&cur.flipped)};
   S.drawn=[]; S.lastCat=null; save();
-  if(cur){ cur.el.remove(); cur=null; }
+  dropCurrent();
   deal(false);
-  toast('Frisch gemischt 🃏');
+  toast('Frisch gemischt 🃏','Rückgängig',()=>{
+    S.drawn=snap.drawn; S.lastCat=snap.lastCat; save();
+    dropCurrent();
+    deal(false,null,snap.card);
+    if(snap.flipped) flip(cur,true);
+  });
 });
 juke.addEventListener('submit',e=>{
   e.preventDefault();
@@ -699,6 +786,9 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight') resolve('done');
   if(e.key==='ArrowLeft') resolve('pass');
 });
+
+// iOS Safari zeigt :active-Feedback nur, wenn ein touchstart-Listener existiert
+document.addEventListener('touchstart',()=>{},{passive:true});
 
 deal(false);
 </script>
